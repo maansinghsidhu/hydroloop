@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_loop_canvas"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_loop_canvas"
+        android:shortcutLongLabel="@string/shortcut_loop_canvas">
+        <intent
+            android:action="com.northfield.hydroloop.ACTION_LOOP_CANVAS"
+            android:targetPackage="com.northfield.hydroloop"
+            android:targetClass="com.northfield.hydroloop.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_manifold_dials"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_manifold_dials"
+        android:shortcutLongLabel="@string/shortcut_manifold_dials">
+        <intent
+            android:action="com.northfield.hydroloop.ACTION_MANIFOLD_DIALS"
+            android:targetPackage="com.northfield.hydroloop"
+            android:targetClass="com.northfield.hydroloop.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_cut_list"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_cut_list"
+        android:shortcutLongLabel="@string/shortcut_cut_list">
+        <intent
+            android:action="com.northfield.hydroloop.ACTION_CUT_LIST"
+            android:targetPackage="com.northfield.hydroloop"
+            android:targetClass="com.northfield.hydroloop.MainActivity" />
+    </shortcut>
+</shortcuts>

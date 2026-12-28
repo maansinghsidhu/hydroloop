@@ -1,0 +1,1 @@
+Initial HydroLoop 1.0.0 release: interactive serpentine PEX loop splitter (6"/9"/12" spacing), automatic 300 ft circuit splitting, glycol GPM & Hazen-Williams head-loss engine, manifold balancing dials, Glance home widget, CSV/text/PDF cut-list export, and optional AI photo-to-balance advisor.

@@ -1,0 +1,18 @@
+HydroLoop, HVAC teknisyenleri, tesisatçılar ve mekanik tahminciler için tasarlanmış çevrimdışı öncelikli bir yerden ısıtma hesaplayıcısı, PEX boru devre bölücü ve hidronik kollektör dengeleme aracıdır.
+
+TEMEL ÖZELLİKLER
+• İnteraktif Serpantin PEX Tuvali: 6", 9" ve 12" boru aralıklarını canlı olarak değiştirin ve 1/2" ile 5/8" O2 bariyerli PEX için 250–300 ft devre sınırı altında devrelerin otomatik olarak renkli olarak bölünmesini izleyin.
+• Döşeme &amp; Şap Isı Motoru: Seramik, LVP, ahşap ve halı R-değerleriyle zemin üstü beton, ince döküm şap ve kiriş altı askılı sistemlerde BTU/hr·ft² kapasitesini hesaplayın.
+• Glikol GPM &amp; Hazen-Williams Basınç Kaybı: Tam debi düşüşü (GPM = BTU / (500 × ΔT × glikolFaktörü)) ve kafa yüksekliği olarak kritik devre basınç kaybı.
+• Kollektör Debiölçer Kadranları &amp; Ana Ekran Widget'ı: Çeyrek tur dengeleme vana hedeflerini (Port No → Hedef GPM → Vana Turu) ekranda veya Glance ana ekran widget'ı üzerinden görüntüleyin.
+• Kesim Listesi &amp; Çizelge Dışa Aktarımı: Düz metin kollektör çizelgelerini, formül güvenli CSV tablolarını ve 300 ft / 1000 ft PEX kangal sipariş adetlerini tamamen çevrimdışı paylaşın.
+
+HYDROLOOP PRO
+• 6"/9"/12" aralık maliyet karşılaştırma matrisine sahip çoklu bina proje kütüphanesi
+• Propilen ve etilen glikol karışım ön ayarları (%0, %30, %40)
+• Markalı PDF kollektör dengeleme &amp; pompa basma yükseklik şartnamesi dışa aktarımı
+• Yapay Zeka Fotoğraf-Dengeleme Danışmanı (Gemini 2.5 Flash): Bölgeleri ve ΔT hedeflerini çıkarmak için bir kollektör veya kat planı fotoğrafı seçin
+• Özel şifreli bulut yedeği için isteğe bağlı Google ile giriş
+
+GİZLİLİK ÖNCELİKLİ
+Temel hesaplayıcılar; reklamlar, izleme SDK'ları ve hassas çalışma zamanı izinleri olmaksızın %100 çevrimdışı çalışır.

@@ -1,0 +1,1 @@
+İlk HydroLoop 1.0.0 sürümü: interaktif serpantin PEX devre bölücü (6"/9"/12" aralık), otomatik 300 ft devre bölme, glikol GPM &amp; Hazen-Williams basınç kaybı motoru, kollektör dengeleme kadranları, Glance ana ekran widget'ı, CSV/metin/PDF kesim listesi dışa aktarımı ve isteğe bağlı yapay zeka fotoğraf-dengeleme danışmanı.

@@ -1,0 +1,1 @@
+Erster HydroLoop 1.0.0 Release: interaktiver Schlangen-PEX-Schleifenteiler (6"/9"/12"-Abstand), automatische 300-ft-Kreisteilung, Glykol-GPM- &amp; Hazen-Williams-Druckverlustmotor, Verteiler-Abgleichregler, Glance Home-Widget, CSV-/Text-/PDF-Zuschnittsexport und optionaler KI-Foto-Abgleichberater.

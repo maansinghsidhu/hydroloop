@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">Yerden Isıtma Devre Bölücü &amp; Kollektör Dengeleyici</string>
+
+    <string name="shortcut_loop_canvas">Devre Tuvali</string>
+    <string name="shortcut_manifold_dials">Kollektör Kadranları</string>
+    <string name="shortcut_cut_list">Kesim Listesi</string>
+
+    <string name="widget_description">Port No, Hedef GPM ve Vana Turu gösteren aktif kollektör dengeleme tablosu.</string>
+    <string name="widget_title">Kollektör Dengeleme</string>
+    <string name="widget_empty">Bölge eklemek için HydroLoop\'u açın</string>
+    <string name="widget_port_col">Port</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">Tur</string>
+    <string name="widget_summary_line">%1$d port · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">ÜCRETSİZ</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_preview">PRO ÖNİZLEME</string>
+
+    <string name="mode_serpentine_grid">Serpantin Izgara</string>
+    <string name="mode_manifold_dials">Kollektör Kadranları</string>
+
+    <string name="spacing_6_in">15 cm (6\")</string>
+    <string name="spacing_9_in">23 cm (9\")</string>
+    <string name="spacing_12_in">30 cm (12\")</string>
+
+    <string name="metric_total_pex">Toplam PEX</string>
+    <string name="metric_loops">Devreler</string>
+    <string name="metric_flow">Debi</string>
+    <string name="metric_head_loss">Basınç Kaybı</string>
+    <string name="metric_coils">Kangal (91 m)</string>
+    <string name="metric_btu">Kapasite</string>
+    <string name="unit_ft_value">%1$.0f ft</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f ft</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">Devre %1$d · %2$.0f ft</string>
+    <string name="canvas_max_cap_warning">%1$d ft sınırını aşıyor — bölme ekleyin veya ana hattı kısaltın</string>
+    <string name="canvas_no_zone_title">Henüz radyant bölge yok</string>
+    <string name="canvas_no_zone_subtitle">PEX serpantin devreleri ve kollektör turları oluşturmak için ilk döşeme veya kiriş altı bölgenizi ekleyin.</string>
+
+    <string name="deck_zones_heading">Kollektör Bölgeleri (%1$d)</string>
+    <string name="action_add_zone">Bölge Ekle</string>
+    <string name="action_cut_list">Kesim Listesi</string>
+    <string name="action_projects">Projeler</string>
+    <string name="action_ai_advisor">Yapay Zeka Foto</string>
+    <string name="action_pro_settings">Pro &amp; Senkron</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f ft · %3$d devre · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">Hedef %1$.0f değeri, %3$s için güvenli olan %2$.0f BTU/hr·ft² sınırını aşıyor</string>
+
+    <string name="sheet_zone_title">Bölge Geometrisi &amp; Döşeme Denetçisi</string>
+    <string name="sheet_zone_new_title">Yeni Radyant Bölge</string>
+    <string name="field_zone_name">Bölge Adı</string>
+    <string name="field_length_ft">Uzunluk (ft)</string>
+    <string name="field_width_ft">Genişlik (ft)</string>
+    <string name="field_leader_ft">Kollektör Besleme Hattı (ft)</string>
+    <string name="field_target_btu">Hedef Yük (BTU/hr·ft²)</string>
+    <string name="field_delta_t">Tasarım ΔT (°F)</string>
+    <string name="field_max_loop_ft">Maks. Devre Uzunluğu Sınırı (ft)</string>
+    <string name="label_floor_construction">Döşeme / Alt Zemin Yapısı</string>
+    <string name="label_floor_covering">Son Kat Kaplama (R-Değeri)</string>
+    <string name="label_pex_size">O2 Bariyerli PEX Boyutu</string>
+    <string name="label_tubing_spacing">Boru Aralığı</string>
+    <string name="action_save_zone">Bölgeyi Kaydet</string>
+    <string name="action_delete_zone">Bölgeyi Sil</string>
+    <string name="confirm_delete_title">%1$s silinsin mi?</string>
+    <string name="confirm_delete_body">Bu işlem, bölgeyi ve ilgili kollektör portlarını aktif projeden kaldırır.</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_confirm_delete">Sil</string>
+
+    <string name="construction_slab">Zemine Oturan Beton (R-0.8)</string>
+    <string name="construction_thin_pour">İnce Döküm Alçı/Gips Şap (R-1.2)</string>
+    <string name="construction_staple_up">Ahşap Kiriş Altı Askılı (R-2.1)</string>
+
+    <string name="covering_tile">Seramik / Porselen Karo (R-0.2)</string>
+    <string name="covering_lvp">Lüks Vinil Planka / LVP (R-0.5)</string>
+    <string name="covering_engineered_wood">Lamine Parke (R-0.8)</string>
+    <string name="covering_hardwood">Masif Parke (R-1.1)</string>
+    <string name="covering_carpet">Halı &amp; Şilte (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (0.475\" İç Çap)</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (0.574\" İç Çap)</string>
+
+    <string name="glycol_water" formatted="false">%100 Su (%0 Glikol)</string>
+    <string name="glycol_pg30" formatted="false">%30 Propilen Glikol</string>
+    <string name="glycol_pg40" formatted="false">%40 Propilen Glikol</string>
+    <string name="glycol_eg30" formatted="false">%30 Etilen Glikol</string>
+
+    <string name="sheet_cutlist_title">Kollektör Kesim Listesi &amp; Dengeleme Tablosu</string>
+    <string name="cutlist_coil_summary">PEX Siparişi: %1$d× 300 ft kangal (veya %2$d× 1000 ft makara)</string>
+    <string name="action_share_text">Kesim Listesini Paylaş</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_export_pdf">Markalı PDF Dışa Aktar (Pro)</string>
+    <string name="export_success_csv">CSV kesim listesi paylaşılmaya hazır</string>
+    <string name="export_success_pdf">Markalı PDF dengeleme şartnamesi hazır</string>
+    <string name="export_error_generic">Dışa aktarma dosyası oluşturulamadı. Tekrar deneyin.</string>
+
+    <string name="sheet_projects_title">Bina Projeleri &amp; Glikol Matrisi</string>
+    <string name="label_active_glycol">Akışkan &amp; Glikol Karışımı</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" Aralık Maliyet Matrisi</string>
+    <string name="action_new_project">Yeni Bina Projesi</string>
+    <string name="field_project_name">Bina / Proje Adı</string>
+    <string name="action_create_project">Proje Oluştur</string>
+    <string name="action_import_json">Yedek JSON İçe Aktar</string>
+    <string name="action_export_json">Yedek JSON Dışa Aktar</string>
+    <string name="pro_lock_multi_project">Ücretsiz sürüm 1 aktif proje içerir. Sınırsız bina, glikol ön ayarları ve aralık matrisi için Pro\'ya yükseltin.</string>
+    <string name="import_success">Proje yedeği içe aktarıldı</string>
+    <string name="import_error">Geçersiz veya çok büyük proje yedek dosyası</string>
+
+    <string name="sheet_ai_title">Yapay Zeka Fotoğraf-Dengeleme Danışmanı</string>
+    <string name="sheet_ai_subtitle">Bölgeleri, zemin R-değerlerini ve ΔT hedeflerini tahmin etmek için bir kollektör veya kat planı skeci fotoğrafı seçin.</string>
+    <string name="action_pick_photo">Kollektör / Skeç Fotoğrafı Seç</string>
+    <string name="action_analyze_sample">Örnek Hidrolik Denetim Çalıştır</string>
+    <string name="ai_analyzing">Gemini ile kollektör ve kat planı analiz ediliyor…</string>
+    <string name="ai_preview_badge">Çevrimdışı Önizleme Modu</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Canlı</string>
+    <string name="action_apply_ai_zones">Önerilen Bölgeleri Uygula</string>
+    <string name="ai_applied_toast">Yapay zeka önerili bölge parametreleri uygulandı</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro &amp; Bulut Senkronizasyonu</string>
+    <string name="pro_benefits_summary">Sınırsız bina projeleri, glikol ön ayarları, aralık maliyet matrisi, markalı PDF tabloları, yapay zeka fotoğraf analizi ve şifreli bulut yedeğinin kilidini açın.</string>
+    <string name="plan_monthly_title">Aylık Pro</string>
+    <string name="plan_yearly_title">Yıllık Pro · En İyi Değer</string>
+    <string name="plan_lifetime_title">Ömür Boyu Pro</string>
+    <string name="action_subscribe">Devam Et</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_active_banner">HydroLoop Pro Aktif — Tüm mühendislik araçlarının kilidi açıldı.</string>
+
+    <string name="section_cloud_sync">İsteğe Bağlı Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="sync_signed_out_note" formatted="false">Sıfır girişle %100 çevrimdışı çalışır. Projeleri özel kiracı kasanıza yedeklemek için isteğe bağlı giriş yapın.</string>
+    <string name="action_sign_in_google">Google ile Giriş Yap</string>
+    <string name="action_sync_now">Projeleri Şimdi Senkronize Et</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+    <string name="sync_status_signed_in">%1$s olarak oturum açıldı</string>
+
+    <string name="section_preferences">Mühendislik &amp; Görünüm Ayarları</string>
+    <string name="pref_dynamic_color">Material You Dinamik Renk</string>
+    <string name="pref_pro_preview">Hata Ayıklama / Pro Önizleme Modunu Test Et</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+    <string name="action_close">Kapat</string>
+
+    <string name="validation_positive_number">0\'dan büyük bir değer girin</string>
+    <string name="default_project_name">Nordic Rezidans Döşeme</string>
+    <string name="default_zone_1">Oturma Odası &amp; Mutfak Döşeme</string>
+    <string name="default_zone_2">Ebeveyn Banyosu &amp; Antre</string>
+    <string name="error_generic_retry">Tekrar Dene</string>
+</resources>

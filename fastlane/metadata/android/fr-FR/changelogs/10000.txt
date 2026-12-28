@@ -1,0 +1,1 @@
+Sortie initiale de HydroLoop 1.0.0 : répartiteur de boucles PEX en serpentin interactif (espacement 6"/9"/12"), division automatique des circuits de 300 ft, moteur de débit GPM et perte de charge Hazen-Williams, cadrans d'équilibrage des collecteurs, widget Glance, exportation de listes de coupe CSV/texte/PDF et conseiller IA optionnel de photo vers équilibrage.

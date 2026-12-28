@@ -1,0 +1,18 @@
+HydroLoop es una herramienta de ingeniería para Android offline para técnicos de HVAC, fontaneros y estimadores mecánicos de suelo radiante.
+
+CARACTERÍSTICAS PRINCIPALES
+• Lienzo serpentino PEX interactivo: cambie el espaciado de tubos (6", 9", 12") en directo y observe la división automática de circuitos bajo el límite de 250–300 ft para PEX con barrera de oxígeno.
+• Motor térmico de losas y forjados: calcule la capacidad en BTU/hr·ft² en losas sobre suelo, mortero ligero y viguetas con valores R de baldosas, LVP, madera y alfombras.
+• GPM de glicol y pérdida de carga Hazen-Williams: reducción exacta de caudal (GPM = BTU / (500 × ΔT × factor)) y pérdida de carga crítica en circuitos.
+• Diales de caudal en colectores y widget: vea las vueltas de las válvulas de equilibrado (Puerto -> GPM objetivo -> Vueltas) en pantalla o mediante el widget de Glance.
+• Exportación de listas de corte: comparta listados de colectores en texto plano, CSV seguro y pedidos de rollos PEX de 300/1000 ft 100% offline.
+
+HYDROLOOP PRO
+• Biblioteca de proyectos multi-edificio con matriz comparativa de costes de espaciado.
+• Preajustes de mezclas de propilenglicol y etilenglicol (0%, 30%, 40%).
+• Exportación de hojas de especificaciones de bombas y colectores en PDF con marca.
+• Asesor IA de foto a equilibrado (Gemini 2.5 Flash): extraiga zonas y objetivos de ΔT a partir de una foto.
+• Copia de seguridad cifrada opcional en la nube con Google.
+
+PRIVACIDAD PRIMERO
+Los cálculos principales funcionan 100% offline sin anuncios, rastreadores ni permisos en tiempo de ejecución.

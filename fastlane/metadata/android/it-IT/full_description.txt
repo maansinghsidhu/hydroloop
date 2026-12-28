@@ -1,0 +1,18 @@
+HydroLoop è un calcolatore per pavimenti radianti offline-first, ripartitore di tubi PEX e deck di bilanciamento per collettori idronici progettato per tecnici HVAC, idraulici e stimatori meccanici.
+
+CARATTERISTICHE PRINCIPALI
+• Canvas PEX a serpentina interattivo: Attiva i passi tubo da 6", 9" e 12" in tempo reale e osserva i circuiti dividersi automaticamente sotto il limite di 250–300 ft per PEX con barriera O2 da 1/2" e 5/8".
+• Motore termico massetto &amp; solaio: Calcola la capacità BTU/hr·ft² su massetti a terra, autolivellanti sottili e strutture a travetti con valori R per piastrelle, LVP, parquet e moquette.
+• GPM glicole &amp; perdite di carico Hazen-Williams: Derating esatto della portata (GPM = BTU / (500 × ΔT × fattoreGlicole)) e perdita di carico critica in piedi di prevalenza.
+• Manopole flussimetro collettore &amp; widget: Visualizza i target di regolazione a un quarto di giro (Porta N. → GPM target → Giri valvola) sullo schermo o tramite il widget Glance.
+• Esportazione lista di taglio &amp; tabelle: Condividi schemi collettore in testo semplice, fogli CSV sicuri e conteggi bobine PEX da 300 ft / 1000 ft completamente offline.
+
+HYDROLOOP PRO
+• Libreria progetti multi-edificio con matrice di confronto costi per passo 6"/9"/12"
+• Preset miscela glicole propilenico ed etilenico (0%, 30%, 40%)
+• Esportazione specifica pompa e bilanciamento collettore in PDF brandizzato
+• Consulente IA foto-bilanciamento (Gemini 2.5 Flash): Seleziona la foto di un collettore o di una pianta per estrarre zone e target ΔT
+• Login Google opzionale per backup cloud crittografato privato
+
+PRIVACY FIRST
+I calcolatori principali funzionano al 100% offline senza pubblicità, SDK di tracciamento e permessi di runtime sensibili.

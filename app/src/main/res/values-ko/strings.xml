@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">바닥 난방 루프 분할기 및 매니폴드 밸런서</string>
+
+    <string name="shortcut_loop_canvas">루프 캔버스</string>
+    <string name="shortcut_manifold_dials">매니폴드 다이얼</string>
+    <string name="shortcut_cut_list">절단 목록 내보내기</string>
+
+    <string name="widget_description">포트 번호, 목표 GPM 및 밸브 회전 수를 표시하는 활성 매니폴드 밸런싱 표.</string>
+    <string name="widget_title">매니폴드 밸런스</string>
+    <string name="widget_empty">구역을 추가하려면 HydroLoop를 여세요</string>
+    <string name="widget_port_col">포트</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">회전 수</string>
+    <string name="widget_summary_line">%1$d 포트 · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">무료</string>
+    <string name="tier_badge_pro">프로</string>
+    <string name="tier_badge_preview">프로 미리보기</string>
+
+    <string name="mode_serpentine_grid">서펜타인 그리드</string>
+    <string name="mode_manifold_dials">매니폴드 다이얼</string>
+
+    <string name="spacing_6_in">6인치 간격</string>
+    <string name="spacing_9_in">9인치 간격</string>
+    <string name="spacing_12_in">12인치 간격</string>
+
+    <string name="metric_total_pex">총 PEX 길이</string>
+    <string name="metric_loops">루프 수</string>
+    <string name="metric_flow">유량</string>
+    <string name="metric_head_loss">수두 손실</string>
+    <string name="metric_coils">코일 (300피트)</string>
+    <string name="metric_btu">열 출력</string>
+    <string name="unit_ft_value">%1$.0f 피트</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f 피트</string>
+    <string name="unit_turns_value">%1$.2f 회전</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">루프 %1$d · %2$.0f 피트</string>
+    <string name="canvas_max_cap_warning">%1$d피트 한도를 초과했습니다 — 분할을 추가하거나 리더를 줄이세요</string>
+    <string name="canvas_no_zone_title">방사 난방 구역이 없습니다</string>
+    <string name="canvas_no_zone_subtitle">서펜타인 PEX 회로와 매니폴드 회전 수를 생성하려면 첫 번째 슬래브 또는 장선 구역을 추가하세요.</string>
+
+    <string name="deck_zones_heading">매니폴드 구역 (%1$d)</string>
+    <string name="action_add_zone">구역 추가</string>
+    <string name="action_cut_list">절단 목록</string>
+    <string name="action_projects">프로젝트</string>
+    <string name="action_ai_advisor">AI 사진</string>
+    <string name="action_pro_settings">프로 및 동기화</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f 피트 · %3$d 루프 · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">목표 %1$.0f는 %3$s의 안전한 한도인 %2$.0f BTU/hr·ft²를 초과합니다</string>
+
+    <string name="sheet_zone_title">구역 형상 및 슬래브 인스펙터</string>
+    <string name="sheet_zone_new_title">새 방사 구역</string>
+    <string name="field_zone_name">구역 이름</string>
+    <string name="field_length_ft">길이 (피트)</string>
+    <string name="field_width_ft">너비 (피트)</string>
+    <string name="field_leader_ft">매니폴드 리더 배관 (피트)</string>
+    <string name="field_target_btu">목표 부하 (BTU/hr·ft²)</string>
+    <string name="field_delta_t">설계 ΔT (°F)</string>
+    <string name="field_max_loop_ft">최대 루프 길이 한도 (피트)</string>
+    <string name="label_floor_construction">슬래브 / 하부 바닥 구조</string>
+    <string name="label_floor_covering">마감 바닥재 (R값)</string>
+    <string name="label_pex_size">산소 차단 PEX 크기</string>
+    <string name="label_tubing_spacing">배관 간격</string>
+    <string name="action_save_zone">구역 저장</string>
+    <string name="action_delete_zone">구역 삭제</string>
+    <string name="confirm_delete_title">%1$s을(를) 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">활성 프로젝트에서 구역과 매니폴드 포트가 제거됩니다.</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm_delete">삭제</string>
+
+    <string name="construction_slab">지면 접촉 슬래브 (R-0.8)</string>
+    <string name="construction_thin_pour">박층 석고 콘크리트 (R-1.2)</string>
+    <string name="construction_staple_up">장선 스테이플업 (R-2.1)</string>
+
+    <string name="covering_tile">세라믹 / 자기질 타일 (R-0.2)</string>
+    <string name="covering_lvp">럭셔리 비닐 플랭크 (R-0.5)</string>
+    <string name="covering_engineered_wood">엔지니어드 우드 (R-0.8)</string>
+    <string name="covering_hardwood">원목 마루 (R-1.1)</string>
+    <string name="covering_carpet">카펫 및 패드 (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2인치 PEX-A (내경 0.475인치)</string>
+    <string name="pex_five_eighths">5/8인치 PEX-A (내경 0.574인치)</string>
+
+    <string name="glycol_water" formatted="false">100% 물 (글리콜 0%)</string>
+    <string name="glycol_pg30" formatted="false">프로필렌 글리콜 30%</string>
+    <string name="glycol_pg40" formatted="false">프로필렌 글리콜 40%</string>
+    <string name="glycol_eg30" formatted="false">에틸렌 글리콜 30%</string>
+
+    <string name="sheet_cutlist_title">매니폴드 절단 목록 및 밸런싱 표</string>
+    <string name="cutlist_coil_summary">PEX 주문: %1$d× 300피트 코일 (또는 %2$d× 1000피트 스풀)</string>
+    <string name="action_share_text">절단 목록 공유</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_export_pdf">브랜드 PDF 사양서 내보내기 (프로)</string>
+    <string name="export_success_csv">공유할 CSV 절단 목록이 준비되었습니다</string>
+    <string name="export_success_pdf">브랜드 PDF 밸런싱 사양서가 준비되었습니다</string>
+    <string name="export_error_generic">내보내기 파일을 생성할 수 없습니다. 다시 시도하세요.</string>
+
+    <string name="sheet_projects_title">건물 작업 및 글리콜 매트릭스</string>
+    <string name="label_active_glycol">유체 및 글리콜 혼합물</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" 간격 비용 매트릭스</string>
+    <string name="action_new_project">새 건물 프로젝트</string>
+    <string name="field_project_name">건물 / 프로젝트 이름</string>
+    <string name="action_create_project">프로젝트 생성</string>
+    <string name="action_import_json">백업 JSON 가져오기</string>
+    <string name="action_export_json">백업 JSON 내보내기</string>
+    <string name="pro_lock_multi_project">무료 버전에는 1개의 활성 프로젝트가 포함됩니다. 무제한 다중 건물 작업, 글리콜 프리셋 및 간격 매트릭스를 사용하려면 프로로 업그레이드하세요.</string>
+    <string name="import_success">프로젝트 백업을 가져왔습니다</string>
+    <string name="import_error">잘못되었거나 너무 큰 프로젝트 백업 파일입니다</string>
+
+    <string name="sheet_ai_title">AI 사진 기반 밸런스 어드바이저</string>
+    <string name="sheet_ai_subtitle">매니폴드 또는 평면도 스케치 사진을 선택하여 구역, 바닥재 R값 및 ΔT 목표를 추정하세요.</string>
+    <string name="action_pick_photo">매니폴드 / 스케치 사진 선택</string>
+    <string name="action_analyze_sample">샘플 수리 감사 실행</string>
+    <string name="ai_analyzing">Gemini로 매니폴드 및 평면도 분석 중…</string>
+    <string name="ai_preview_badge">오프라인 미리보기 모드</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 라이브</string>
+    <string name="action_apply_ai_zones">추천 구역 적용</string>
+    <string name="ai_applied_toast">AI 추천 구역 매개변수가 적용되었습니다</string>
+
+    <string name="sheet_pro_title">HydroLoop 프로 및 클라우드 동기화</string>
+    <string name="pro_benefits_summary">무제한 다중 건물 작업, 글리콜 프리셋, 간격 비용 매트릭스, 브랜드 PDF 일정, AI 사진 분석기 및 암호화된 클라우드 백업을 잠금 해제하세요.</string>
+    <string name="plan_monthly_title">월간 프로</string>
+    <string name="plan_yearly_title">연간 프로 · 최고의 가치</string>
+    <string name="plan_lifetime_title">평생 프로</string>
+    <string name="action_subscribe">계속</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="pro_active_banner">HydroLoop 프로 활성화됨 — 모든 엔지니어링 도구가 잠금 해제되었습니다.</string>
+
+    <string name="section_cloud_sync">선택적 다중 기기 클라우드 동기화</string>
+    <string name="sync_signed_out_note" formatted="false">로그인 없이 100% 오프라인으로 작동합니다. 개인 테넌트 볼트에 프로젝트를 백업하려면 선택적으로 로그인하세요.</string>
+    <string name="action_sign_in_google">Google로 로그인</string>
+    <string name="action_sync_now">지금 프로젝트 동기화</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="sync_status_signed_in">%1$s(으)로 로그인됨</string>
+
+    <string name="section_preferences">엔지니어링 및 디스플레이 설정</string>
+    <string name="pref_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="pref_pro_preview">디버그 / 테스트 프로 미리보기 모드</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+    <string name="action_close">닫기</string>
+
+    <string name="validation_positive_number">0보다 큰 값을 입력하세요</string>
+    <string name="default_project_name">노르딕 레지던스 슬래브</string>
+    <string name="default_zone_1">거실 및 주방 슬래브</string>
+    <string name="default_zone_2">욕실 및 현관</string>
+    <string name="error_generic_retry">다시 시도</string>
+</resources>

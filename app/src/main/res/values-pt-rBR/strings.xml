@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">Divisor de circuitos de piso radiante e balanceador de coletores</string>
+
+    <string name="shortcut_loop_canvas">Tela de circuitos</string>
+    <string name="shortcut_manifold_dials">Mostradores do coletor</string>
+    <string name="shortcut_cut_list">Exportar lista de corte</string>
+
+    <string name="widget_description">Tabela ativa de balanceamento do coletor mostrando Porta nº, GPM alvo e Voltas da válvula.</string>
+    <string name="widget_title">Balanceamento do coletor</string>
+    <string name="widget_empty">Abra o HydroLoop para adicionar uma zona</string>
+    <string name="widget_port_col">Porta</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">Voltas</string>
+    <string name="widget_summary_line">%1$d portas · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">GRÁTIS</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_preview">PRÉVIA PRO</string>
+
+    <string name="mode_serpentine_grid">Grade serpentina</string>
+    <string name="mode_manifold_dials">Mostradores do coletor</string>
+
+    <string name="spacing_6_in">15 cm (6\")</string>
+    <string name="spacing_9_in">23 cm (9\")</string>
+    <string name="spacing_12_in">30 cm (12\")</string>
+
+    <string name="metric_total_pex">PEX total</string>
+    <string name="metric_loops">Circuitos</string>
+    <string name="metric_flow">Vazão</string>
+    <string name="metric_head_loss">Carga</string>
+    <string name="metric_coils">Bobinas (90 m / 300 ft)</string>
+    <string name="metric_btu">Potência</string>
+    <string name="unit_ft_value">%1$.0f ft</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f ft</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">Circuito %1$d · %2$.0f ft</string>
+    <string name="canvas_max_cap_warning">Excede o limite de %1$d ft — adicione uma divisão ou reduza o trecho principal</string>
+    <string name="canvas_no_zone_title">Ainda não há zonas radiantes</string>
+    <string name="canvas_no_zone_subtitle">Adicione sua primeira laje ou zona de vigas para gerar circuitos PEX em serpentina e voltas do coletor.</string>
+
+    <string name="deck_zones_heading">Zonas do coletor (%1$d)</string>
+    <string name="action_add_zone">Adicionar zona</string>
+    <string name="action_cut_list">Lista de corte</string>
+    <string name="action_projects">Projetos</string>
+    <string name="action_ai_advisor">Foto IA</string>
+    <string name="action_pro_settings">Pro e Sincronização</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f ft · %3$d circuitos · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">O alvo %1$.0f excede o limite seguro de %2$.0f BTU/hr·ft² para %3$s</string>
+
+    <string name="sheet_zone_title">Geometria da zona e inspetor de lajes</string>
+    <string name="sheet_zone_new_title">Nova zona radiante</string>
+    <string name="field_zone_name">Nome da zona</string>
+    <string name="field_length_ft">Comprimento (ft)</string>
+    <string name="field_width_ft">Largura (ft)</string>
+    <string name="field_leader_ft">Trecho principal ao coletor (ft)</string>
+    <string name="field_target_btu">Carga alvo (BTU/hr·ft²)</string>
+    <string name="field_delta_t">ΔT de projeto (°F)</string>
+    <string name="field_max_loop_ft">Limite de comprimento do circuito (ft)</string>
+    <string name="label_floor_construction">Construção da laje / piso</string>
+    <string name="label_floor_covering">Revestimento do piso (valor R)</string>
+    <string name="label_pex_size">Tamanho do PEX com barreira de O2</string>
+    <string name="label_tubing_spacing">Espaçamento dos tubos</string>
+    <string name="action_save_zone">Salvar zona</string>
+    <string name="action_delete_zone">Excluir zona</string>
+    <string name="confirm_delete_title">Excluir %1$s?</string>
+    <string name="confirm_delete_body">Isso remove a zona e suas portas do coletor do projeto ativo.</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm_delete">Excluir</string>
+
+    <string name="construction_slab">Laje sobre o solo (R-0,8)</string>
+    <string name="construction_thin_pour">Concreto autonivelante fino (R-1,2)</string>
+    <string name="construction_staple_up">Grampeado em vigotas (R-2,1)</string>
+
+    <string name="covering_tile">Piso cerâmico / porcelanato (R-0,2)</string>
+    <string name="covering_lvp">Piso vinílico de luxo - LVP (R-0,5)</string>
+    <string name="covering_engineered_wood">Madeira engenheirada (R-0,8)</string>
+    <string name="covering_hardwood">Madeira maciça (R-1,1)</string>
+    <string name="covering_carpet">Carpete e manta (R-2,0)</string>
+
+    <string name="pex_half_inch">PEX-A de 1/2\" (ID 0,475\")</string>
+    <string name="pex_five_eighths">PEX-A de 5/8\" (ID 0,574\")</string>
+
+    <string name="glycol_water" formatted="false">100% Água (0% Glicol)</string>
+    <string name="glycol_pg30" formatted="false">Propilenoglicol a 30%</string>
+    <string name="glycol_pg40" formatted="false">Propilenoglicol a 40%</string>
+    <string name="glycol_eg30" formatted="false">Etilenoglicol a 30%</string>
+
+    <string name="sheet_cutlist_title">Lista de corte e tabela de balanceamento</string>
+    <string name="cutlist_coil_summary">Pedido PEX: %1$d bobinas de 300 ft (ou %2$d carretéis de 1000 ft)</string>
+    <string name="action_share_text">Compartilhar lista de corte</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_pdf">Exportar PDF com marca (Pro)</string>
+    <string name="export_success_csv">Lista de corte em CSV pronta para compartilhar</string>
+    <string name="export_success_pdf">Especificação de balanceamento em PDF pronta</string>
+    <string name="export_error_generic">Não foi possível gerar o arquivo de exportação. Tente novamente.</string>
+
+    <string name="sheet_projects_title">Obras e matriz de glicol</string>
+    <string name="label_active_glycol">Fluido e mistura de glicol</string>
+    <string name="label_spacing_matrix">Matriz de custos de espaçamento 6\" / 9\" / 12\"</string>
+    <string name="action_new_project">Novo projeto de construção</string>
+    <string name="field_project_name">Nome do edifício / projeto</string>
+    <string name="action_create_project">Criar projeto</string>
+    <string name="action_import_json">Importar backup JSON</string>
+    <string name="action_export_json">Exportar backup JSON</string>
+    <string name="pro_lock_multi_project">A versão gratuita inclui 1 projeto ativo. Atualize para o Pro para obras ilimitadas, ajustes de glicol e matriz de espaçamento.</string>
+    <string name="import_success">Backup do projeto importado</string>
+    <string name="import_error">Arquivo de backup inválido ou muito grande</string>
+
+    <string name="sheet_ai_title">Assistente IA de foto para balanceamento</string>
+    <string name="sheet_ai_subtitle">Selecione uma foto de um coletor ou planta para estimar zonas, valores R do piso e metas de ΔT.</string>
+    <string name="action_pick_photo">Selecionar foto do coletor / planta</string>
+    <string name="action_analyze_sample">Executar auditoria hidráulica de amostra</string>
+    <string name="ai_analyzing">Analisando coletor e planta com o Gemini…</string>
+    <string name="ai_preview_badge">Modo de prévia offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash ao vivo</string>
+    <string name="action_apply_ai_zones">Aplicar zonas sugeridas</string>
+    <string name="ai_applied_toast">Parámetros de zona recomendados por IA aplicados</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro e sincronização na nuvem</string>
+    <string name="pro_benefits_summary">Desbloqueie obras ilimitadas, predefinições de glicol, matriz de custos de espaçamento, fichas PDF com marca, analisador de fotos por IA e backup criptografado na nuvem.</string>
+    <string name="plan_monthly_title">Pro mensal</string>
+    <string name="plan_yearly_title">Pro anual · Melhor valor</string>
+    <string name="plan_lifetime_title">Pro vitalício</string>
+    <string name="action_subscribe">Continuar</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+    <string name="pro_active_banner">HydroLoop Pro ativo — Todas as ferramentas de engenharia desbloqueadas.</string>
+
+    <string name="section_cloud_sync">Sincronização opcional na nuvem entre dispositivos</string>
+    <string name="sync_signed_out_note" formatted="false">Funciona 100% offline sem login. Faça login opcionalmente para fazer backup dos projetos em seu cofre privado.</string>
+    <string name="action_sign_in_google">Entrar com o Google</string>
+    <string name="action_sync_now">Sincronizar projetos agora</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="sync_status_signed_in">Conectado como %1$s</string>
+
+    <string name="section_preferences">Configurações de engenharia e exibição</string>
+    <string name="pref_dynamic_color">Cor dinâmica Material You</string>
+    <string name="pref_pro_preview">Depurar / Testar modo de prévia Pro</string>
+    <string name="action_privacy_policy">Política de privacidade</string>
+    <string name="action_close">Fechar</string>
+
+    <string name="validation_positive_number">Insira um valor maior que 0</string>
+    <string name="default_project_name">Laje de residência nórdica</string>
+    <string name="default_zone_1">Laje da sala e cozinha</string>
+    <string name="default_zone_2">Banheiro principal e entrada</string>
+    <string name="error_generic_retry">Tentar novamente</string>
+</resources>

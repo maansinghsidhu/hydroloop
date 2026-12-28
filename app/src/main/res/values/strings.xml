@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">Radiant Floor Loop Splitter &amp; Manifold Balancer</string>
+
+    <string name="shortcut_loop_canvas">Loop Canvas</string>
+    <string name="shortcut_manifold_dials">Manifold Dials</string>
+    <string name="shortcut_cut_list">Cut-List Export</string>
+
+    <string name="widget_description">Active manifold balancing table showing Port #, Target GPM, and Valve Turns.</string>
+    <string name="widget_title">Manifold Balance</string>
+    <string name="widget_empty">Open HydroLoop to add a zone</string>
+    <string name="widget_port_col">Port</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">Turns</string>
+    <string name="widget_summary_line">%1$d ports · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">FREE</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_preview">PRO PREVIEW</string>
+
+    <string name="mode_serpentine_grid">Serpentine Grid</string>
+    <string name="mode_manifold_dials">Manifold Dials</string>
+
+    <string name="spacing_6_in">6\" OC</string>
+    <string name="spacing_9_in">9\" OC</string>
+    <string name="spacing_12_in">12\" OC</string>
+
+    <string name="metric_total_pex">Total PEX</string>
+    <string name="metric_loops">Loops</string>
+    <string name="metric_flow">Flow</string>
+    <string name="metric_head_loss">Head</string>
+    <string name="metric_coils">Coils (300 ft)</string>
+    <string name="metric_btu">Output</string>
+    <string name="unit_ft_value">%1$.0f ft</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f ft</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">Loop %1$d · %2$.0f ft</string>
+    <string name="canvas_max_cap_warning">Exceeds %1$d ft cap — add split or reduce leader</string>
+    <string name="canvas_no_zone_title">No radiant zones yet</string>
+    <string name="canvas_no_zone_subtitle">Add your first slab or joist zone to generate serpentine PEX circuits and manifold turns.</string>
+
+    <string name="deck_zones_heading">Manifold Zones (%1$d)</string>
+    <string name="action_add_zone">Add Zone</string>
+    <string name="action_cut_list">Cut-List</string>
+    <string name="action_projects">Projects</string>
+    <string name="action_ai_advisor">AI Photo</string>
+    <string name="action_pro_settings">Pro &amp; Sync</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f ft · %3$d loops · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">Target %1$.0f exceeds safe %2$.0f BTU/hr·ft² for %3$s</string>
+
+    <string name="sheet_zone_title">Zone Geometry &amp; Slab Inspector</string>
+    <string name="sheet_zone_new_title">New Radiant Zone</string>
+    <string name="field_zone_name">Zone Name</string>
+    <string name="field_length_ft">Length (ft)</string>
+    <string name="field_width_ft">Width (ft)</string>
+    <string name="field_leader_ft">Manifold Leader Run (ft)</string>
+    <string name="field_target_btu">Target Load (BTU/hr·ft²)</string>
+    <string name="field_delta_t">Design ΔT (°F)</string>
+    <string name="field_max_loop_ft">Max Loop Length Cap (ft)</string>
+    <string name="label_floor_construction">Slab / Subfloor Construction</string>
+    <string name="label_floor_covering">Finish Flooring (R-Value)</string>
+    <string name="label_pex_size">O2-Barrier PEX Size</string>
+    <string name="label_tubing_spacing">Tube Spacing</string>
+    <string name="action_save_zone">Save Zone</string>
+    <string name="action_delete_zone">Delete Zone</string>
+    <string name="confirm_delete_title">Delete %1$s?</string>
+    <string name="confirm_delete_body">This removes the zone and its manifold ports from the active project.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_delete">Delete</string>
+
+    <string name="construction_slab">Slab-on-Grade (R-0.8)</string>
+    <string name="construction_thin_pour">Thin-Pour Gypcrete (R-1.2)</string>
+    <string name="construction_staple_up">Joist Staple-Up (R-2.1)</string>
+
+    <string name="covering_tile">Ceramic / Porcelain Tile (R-0.2)</string>
+    <string name="covering_lvp">Luxury Vinyl Plank (R-0.5)</string>
+    <string name="covering_engineered_wood">Engineered Wood (R-0.8)</string>
+    <string name="covering_hardwood">Solid Hardwood (R-1.1)</string>
+    <string name="covering_carpet">Carpet &amp; Pad (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (0.475\" ID)</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (0.574\" ID)</string>
+
+    <string name="glycol_water" formatted="false">100% Water (0% Glycol)</string>
+    <string name="glycol_pg30" formatted="false">30% Propylene Glycol</string>
+    <string name="glycol_pg40" formatted="false">40% Propylene Glycol</string>
+    <string name="glycol_eg30" formatted="false">30% Ethylene Glycol</string>
+
+    <string name="sheet_cutlist_title">Manifold Cut-List &amp; Balance Table</string>
+    <string name="cutlist_coil_summary">PEX Order: %1$d× 300 ft coils (or %2$d× 1000 ft spools)</string>
+    <string name="action_share_text">Share Cut-List</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_pdf">Export Branded PDF (Pro)</string>
+    <string name="export_success_csv">CSV cut-list ready to share</string>
+    <string name="export_success_pdf">Branded PDF balancing spec ready</string>
+    <string name="export_error_generic">Unable to generate export file. Try again.</string>
+
+    <string name="sheet_projects_title">Building Jobs &amp; Glycol Matrix</string>
+    <string name="label_active_glycol">Fluid &amp; Glycol Mix</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" Spacing Cost Matrix</string>
+    <string name="action_new_project">New Building Project</string>
+    <string name="field_project_name">Building / Project Name</string>
+    <string name="action_create_project">Create Project</string>
+    <string name="action_import_json">Import Backup JSON</string>
+    <string name="action_export_json">Export Backup JSON</string>
+    <string name="pro_lock_multi_project">Free includes 1 active project. Upgrade to Pro for unlimited multi-building jobs, glycol presets, and spacing matrix.</string>
+    <string name="import_success">Project backup imported</string>
+    <string name="import_error">Invalid or oversized project backup file</string>
+
+    <string name="sheet_ai_title">AI Photo-to-Balance Advisor</string>
+    <string name="sheet_ai_subtitle">Pick a photo of a manifold or floorplan sketch to estimate zones, flooring R-values, and ΔT targets.</string>
+    <string name="action_pick_photo">Pick Manifold / Sketch Photo</string>
+    <string name="action_analyze_sample">Run Sample Hydraulic Audit</string>
+    <string name="ai_analyzing">Analyzing manifold &amp; floorplan with Gemini…</string>
+    <string name="ai_preview_badge">Offline Preview Mode</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="action_apply_ai_zones">Apply Suggested Zones</string>
+    <string name="ai_applied_toast">Applied AI-recommended zone parameters</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro &amp; Cloud Sync</string>
+    <string name="pro_benefits_summary">Unlock unlimited multi-building jobs, glycol presets, spacing cost matrix, branded PDF schedules, AI photo analyzer, and encrypted cloud backup.</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_yearly_title">Annual Pro · Best Value</string>
+    <string name="plan_lifetime_title">Lifetime Pro</string>
+    <string name="action_subscribe">Continue</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="pro_active_banner">HydroLoop Pro Active — All engineering tools unlocked.</string>
+
+    <string name="section_cloud_sync">Optional Multi-Device Cloud Sync</string>
+    <string name="sync_signed_out_note" formatted="false">Works 100% offline with zero login. Sign in optionally to back up projects to your private tenant vault.</string>
+    <string name="action_sign_in_google">Sign In with Google</string>
+    <string name="action_sync_now">Sync Projects Now</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="sync_status_signed_in">Signed in as %1$s</string>
+
+    <string name="section_preferences">Engineering &amp; Display Settings</string>
+    <string name="pref_dynamic_color">Material You Dynamic Color</string>
+    <string name="pref_pro_preview">Debug / Test Pro Preview Mode</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="action_close">Close</string>
+
+    <string name="validation_positive_number">Enter a value greater than 0</string>
+    <string name="default_project_name">Nordic Residence Slab</string>
+    <string name="default_zone_1">Living &amp; Kitchen Slab</string>
+    <string name="default_zone_2">Primary Bath &amp; Entry</string>
+    <string name="error_generic_retry">Retry</string>
+</resources>

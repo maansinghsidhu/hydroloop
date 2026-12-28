@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">مقسم حلقات الأرضيات المشعة وموازن الموزع (Manifold)</string>
+
+    <string name="shortcut_loop_canvas">لوحة الحلقات</string>
+    <string name="shortcut_manifold_dials">قرص الموزع</string>
+    <string name="shortcut_cut_list">تصدير قائمة التقطيع</string>
+
+    <string name="widget_description">جدول موازنة الموزع النشط الذي يعرض رقم المنفذ، معدل التدفق المستهدف GPM، ودورات الصمام.</string>
+    <string name="widget_title">موازنة الموزع</string>
+    <string name="widget_empty">افتح HydroLoop لإضافة منطقة</string>
+    <string name="widget_port_col">المنفذ</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">الدورات</string>
+    <string name="widget_summary_line">%1$d منافذ · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">مجاني</string>
+    <string name="tier_badge_pro">احترافي</string>
+    <string name="tier_badge_preview">معاينة الاحترافي</string>
+
+    <string name="mode_serpentine_grid">شبكة متعرجة (Serpentine)</string>
+    <string name="mode_manifold_dials">أقراص الموزع</string>
+
+    <string name="spacing_6_in">6\" OC</string>
+    <string name="spacing_9_in">9\" OC</string>
+    <string name="spacing_12_in">12\" OC</string>
+
+    <string name="metric_total_pex">إجمالي PEX</string>
+    <string name="metric_loops">الحلقات</string>
+    <string name="metric_flow">التدفق</string>
+    <string name="metric_head_loss">فقد الرأس</string>
+    <string name="metric_coils">الملفات (300 قدم)</string>
+    <string name="metric_btu">الإنتاج الحراري</string>
+    <string name="unit_ft_value">%1$.0f قدم</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f قدم</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">الحلقة %1$d · %2$.0f قدم</string>
+    <string name="canvas_max_cap_warning">يتجاوز الحد الأقصى %1$d قدم — أضف مقسماً أو قلل الأنبوب الرئيسي</string>
+    <string name="canvas_no_zone_title">لا توجد مناطق شعاعية حتى الآن</string>
+    <string name="canvas_no_zone_subtitle">أضف منطقة البلاطة أو الرافدة الأولى لإنشاء دوائر PEX متعرجة ودورات الموزع.</string>
+
+    <string name="deck_zones_heading">مناطق الموزع (%1$d)</string>
+    <string name="action_add_zone">إضافة منطقة</string>
+    <string name="action_cut_list">قائمة التقطيع</string>
+    <string name="action_projects">المشاريع</string>
+    <string name="action_ai_advisor">صورة AI</string>
+    <string name="action_pro_settings">الاحترافي والمزامنة</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f قدم · %3$d حلقات · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">الهدف %1$.0f يتجاوز الحد الآمن %2$.0f BTU/hr·ft² لـ %3$s</string>
+
+    <string name="sheet_zone_title">هندسة المنطقة وفحص البلاطة</string>
+    <string name="sheet_zone_new_title">منطقة شعاعية جديدة</string>
+    <string name="field_zone_name">اسم المنطقة</string>
+    <string name="field_length_ft">الطول (قدم)</string>
+    <string name="field_width_ft">العرض (قدم)</string>
+    <string name="field_leader_ft">امتداد أنبوب الموزع (قدم)</string>
+    <string name="field_target_btu">الحمل المستهدف (BTU/hr·ft²)</string>
+    <string name="field_delta_t">فرق الحرارة التصميمي ΔT (°F)</string>
+    <string name="field_max_loop_ft">حد طول الحلقة الأقصى (قدم)</string>
+    <string name="label_floor_construction">إنشاء البلاطة / الأرضية الفرعية</string>
+    <string name="label_floor_covering">تشطيب الأرضية (قيمة R)</string>
+    <string name="label_pex_size">حجم أنبوب PEX العازل للأكسجين</string>
+    <string name="label_tubing_spacing">تباعد الأنابيب</string>
+    <string name="action_save_zone">حفظ المنطقة</string>
+    <string name="action_delete_zone">حذف المنطقة</string>
+    <string name="confirm_delete_title">حذف %1$s؟</string>
+    <string name="confirm_delete_body">سيؤدي هذا إلى إزالة المنطقة ومنافذ الموزع الخاصة بها من المشروع النشط.</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm_delete">حذف</string>
+
+    <string name="construction_slab">بلاطة على التربة (R-0.8)</string>
+    <string name="construction_thin_pour">خرسانة جبسية رقيقة (R-1.2)</string>
+    <string name="construction_staple_up">تثبيت سقف رافدي (R-2.1)</string>
+
+    <string name="covering_tile">بلاط سيراميك / بورسلين (R-0.2)</string>
+    <string name="covering_lvp">أرضيات الفينيل الفاخرة LVP (R-0.5)</string>
+    <string name="covering_engineered_wood">خشب هندسي (R-0.8)</string>
+    <string name="covering_hardwood">خشب صلب طبيعي (R-1.1)</string>
+    <string name="covering_carpet">سجاد وبطانة (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (قطر داخلي 0.475\")</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (قطر داخلي 0.574\")</string>
+
+    <string name="glycol_water" formatted="false">100% ماء (0% جليكول)</string>
+    <string name="glycol_pg30" formatted="false">30% بروبيلين جليكول</string>
+    <string name="glycol_pg40" formatted="false">40% بروبيلين جليكول</string>
+    <string name="glycol_eg30" formatted="false">30% إيثيلين جليكول</string>
+
+    <string name="sheet_cutlist_title">قائمة تقطيع الموزع وجدول الموازنة</string>
+    <string name="cutlist_coil_summary">طلب PEX: %1$d ملفات سعة 300 قدم (أو %2$d بكرات سعة 1000 قدم)</string>
+    <string name="action_share_text">مشاركة قائمة التقطيع</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_pdf">تصدير PDF معتمد (احترافي)</string>
+    <string name="export_success_csv">قائمة تقطيع CSV جاهزة للمشاركة</string>
+    <string name="export_success_pdf">مواصفات موازنة PDF المعتمدة جاهزة</string>
+    <string name="export_error_generic">تعذر إنشاء ملف التصدير. حاول مرة أخرى.</string>
+
+    <string name="sheet_projects_title">مشاريع المباني ومصفوفة الجليكول</string>
+    <string name="label_active_glycol">مزيج السائل والجليكول</string>
+    <string name="label_spacing_matrix">مصفوفة تكلفة التباعد 6\" / 9\" / 12\"</string>
+    <string name="action_new_project">مشروع بناء جديد</string>
+    <string name="field_project_name">اسم المبنى / المشروع</string>
+    <string name="action_create_project">إنشاء المشروع</string>
+    <string name="action_import_json">استيراد نسخة احتياطية JSON</string>
+    <string name="action_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="pro_lock_multi_project">الإصدار المجاني يتضمن مشروعاً نشطاً واحداً. الترقية إلى النسخة الاحترافية تمنحك مشاريع متعددة غير محدودة، إعدادات الجليكول المسبقة، ومصفوفة التباعد.</string>
+    <string name="import_success">تم استيراد نسخة المشروع الاحتياطية</string>
+    <string name="import_error">ملف نسخة احتياطية غير صالح أو كبير جداً</string>
+
+    <string name="sheet_ai_title">مستشار موازنة الصور بالذكاء الاصطناعي</string>
+    <string name="sheet_ai_subtitle">التقط صورة لموزع أو مخطط أرضي لتقدير المناطق، قيم R للأرضيات، وأهداف فرق الحرارة ΔT.</string>
+    <string name="action_pick_photo">اختر صورة الموزع / المخطط</string>
+    <string name="action_analyze_sample">تشغيل تدقيق هيدروليكي تجريبي</string>
+    <string name="ai_analyzing">جاري تحليل الموزع والمخطط باستخدام Gemini…</string>
+    <string name="ai_preview_badge">وضع المعاينة دون اتصال</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash مباشر</string>
+    <string name="action_apply_ai_zones">تطبيق المناطق المقترحة</string>
+    <string name="ai_applied_toast">تم تطبيق إعدادات المناطق المقترحة بواسطة الذكاء الاصطناعي</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro والمزامنة السحابية</string>
+    <string name="pro_benefits_summary">افتح ميزات المشاريع المتعددة غير المحدودة، إعدادات الجليكول المسبقة، مصفوفة تكلفة التباعد، جداول PDF المعتمدة، محلل الصور بالذكاء الاصطناعي، والنسخ الاحتياطي السحابي المشفر.</string>
+    <string name="plan_monthly_title">الاشتراك الاحترافي الشهري</string>
+    <string name="plan_yearly_title">الاشتراك الاحترافي السنوي · الأفضل قيمة</string>
+    <string name="plan_lifetime_title">الاشتراك الاحترافي مدى الحياة</string>
+    <string name="action_subscribe">متابعة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="pro_active_banner">HydroLoop Pro مفعل — تم فتح جميع أدوات الهندسة.</string>
+
+    <string name="section_cloud_sync">مزامنة سحابية اختيارية لأجهزة متعددة</string>
+    <string name="sync_signed_out_note" formatted="false">يعمل 100% دون اتصال بدون تسجيل دخول. قم تسجيل الدخول اختيارياً لنسخ المشاريع احتياطياً إلى خزنة المستأجر الخاصة بك.</string>
+    <string name="action_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now">مزامنة المشاريع الآن</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="sync_status_signed_in">مسجل الدخول باسم %1$s</string>
+
+    <string name="section_preferences">إعدادات الهندسة والعرض</string>
+    <string name="pref_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="pref_pro_preview">وضع تصحيح / اختبار معاينة Pro</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+    <string name="action_close">إغلاق</string>
+
+    <string name="validation_positive_number">أدخل قيمة أكبر من 0</string>
+    <string name="default_project_name">بلاطة مجمع السكن النوردي</string>
+    <string name="default_zone_1">بلاطة المعيشة والمطبخ</string>
+    <string name="default_zone_2">الحمام الرئيسي والمدخل</string>
+    <string name="error_generic_retry">إعادة المحاولة</string>
+</resources>
