@@ -145,12 +145,14 @@ spotless {
         ktlint("1.4.1").editorConfigOverride(
             mapOf(
                 "ktlint_code_style" to "intellij_idea",
+                "ij_kotlin_imports_layout" to "*",
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "max_line_length" to "120",
                 "ktlint_standard_backing-property-naming" to "disabled",
                 "ktlint_standard_filename" to "disabled",
                 "ktlint_standard_function-expression-body" to "disabled",
                 "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_class-signature" to "disabled",
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_parameter-list-wrapping" to "disabled",
                 "ktlint_standard_argument-list-wrapping" to "disabled",

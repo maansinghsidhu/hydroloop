@@ -35,6 +35,8 @@ import com.northfield.hydroloop.domain.SpacingComparisonRow
 import com.northfield.hydroloop.domain.TubingSpacing
 import com.northfield.hydroloop.domain.ZoneInput
 import com.northfield.hydroloop.widget.ManifoldGlanceWidget
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -49,8 +51,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.UUID
 
 enum class CanvasStageMode {
     SERPENTINE_GRID,

@@ -35,9 +35,9 @@ import com.northfield.hydroloop.data.prefs.AppPreferences
 import com.northfield.hydroloop.domain.GlycolMix
 import com.northfield.hydroloop.domain.HydronicCalculator
 import com.northfield.hydroloop.domain.ManifoldSummary
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 class ManifoldWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = ManifoldGlanceWidget()
