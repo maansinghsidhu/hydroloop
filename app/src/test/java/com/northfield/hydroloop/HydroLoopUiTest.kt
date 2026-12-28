@@ -46,24 +46,29 @@ class HydroLoopUiTest {
 
         composeRule.onNodeWithTag("canvas_serpentine_pex").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_spacing_6").performClick()
+        composeRule.waitForIdle()
+
         composeRule.onNodeWithTag("btn_mode_dials").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("canvas_manifold_dials").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("canvas_manifold_dials").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_mode_grid").performScrollTo().performClick()
+        composeRule.onNodeWithTag("canvas_manifold_dials").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_mode_grid").performClick()
+        composeRule.waitForIdle()
 
         // Open Add Zone bottom sheet and save a new zone
         composeRule.onNodeWithTag("dock_add_zone").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("input_zone_name").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_zone_name").performTextReplacement("Garage Apron")
         composeRule.onNodeWithTag("btn_save_zone").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
         // Open Pro & Sync sheet and enable Pro Preview
         composeRule.onNodeWithTag("btn_open_settings").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()

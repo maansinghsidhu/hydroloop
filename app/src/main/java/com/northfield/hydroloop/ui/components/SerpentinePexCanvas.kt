@@ -79,54 +79,11 @@ fun SerpentinePexCanvasCard(
             .padding(14.dp),
     ) {
         if (zoneResult == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(210.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = stringResource(R.string.canvas_no_zone_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(R.string.canvas_no_zone_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            EmptyCanvasPlaceholder()
             return
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = zoneResult.zoneName,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(
-                        R.string.zone_card_summary,
-                        zoneResult.lengthFt,
-                        zoneResult.widthFt,
-                        zoneResult.loopCount,
-                        zoneResult.totalGpm,
-                    ),
-                    style = HydroLoopNumericStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
+        ZoneCanvasHeader(zoneResult = zoneResult)
         Spacer(modifier = Modifier.height(8.dp))
 
         FlowRow(
@@ -163,156 +120,10 @@ fun SerpentinePexCanvasCard(
         }
 
         Spacer(modifier = Modifier.height(10.dp))
-
-        val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
-        val slabBg = MaterialTheme.colorScheme.surface
-        val manifoldColor = MaterialTheme.colorScheme.onSurface
-        val spacingStrokeRatio by animateFloatAsState(
-            targetValue = when (zoneResult.spacing) {
-                TubingSpacing.SPACING_6_IN -> 1.0f
-                TubingSpacing.SPACING_9_IN -> 0.72f
-                TubingSpacing.SPACING_12_IN -> 0.5f
-            },
-            animationSpec = spring(stiffness = 380f),
-            label = "spacing_anim",
+        SerpentineBlueprintCanvas(
+            zoneResult = zoneResult,
+            selectedLoopIndex = selectedLoopIndex,
         )
-
-        val canvasDesc = "${zoneResult.zoneName} ${zoneResult.loopCount} PEX loops"
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(210.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(slabBg)
-                .border(1.dp, gridColor, RoundedCornerShape(14.dp))
-                .testTag("canvas_serpentine_pex")
-                .semantics { contentDescription = canvasDesc },
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize().padding(14.dp)) {
-                val w = size.width
-                val h = size.height
-                val headerBandH = 22f
-                val slabTop = headerBandH + 14f
-                val slabH = (h - slabTop - 8f).coerceAtLeast(60f)
-
-                // Architectural blueprint grid
-                val gridStep = 24f
-                var gx = 0f
-                while (gx <= w) {
-                    drawLine(
-                        color = gridColor,
-                        start = Offset(gx, slabTop),
-                        end = Offset(gx, slabTop + slabH),
-                        strokeWidth = 1f,
-                    )
-                    gx += gridStep
-                }
-                var gy = slabTop
-                while (gy <= slabTop + slabH) {
-                    drawLine(
-                        color = gridColor,
-                        start = Offset(0f, gy),
-                        end = Offset(w, gy),
-                        strokeWidth = 1f,
-                    )
-                    gy += gridStep
-                }
-
-                // Slab outer boundary
-                drawRoundRect(
-                    color = manifoldColor.copy(alpha = 0.35f),
-                    topLeft = Offset(0f, slabTop),
-                    size = Size(w, slabH),
-                    cornerRadius = CornerRadius(10f, 10f),
-                    style = Stroke(width = 2.5f),
-                )
-
-                // Top supply/return manifold header bar
-                drawRoundRect(
-                    color = manifoldColor.copy(alpha = 0.85f),
-                    topLeft = Offset(w * 0.15f, 2f),
-                    size = Size(w * 0.70f, headerBandH - 4f),
-                    cornerRadius = CornerRadius(6f, 6f),
-                )
-
-                val loops = zoneResult.loops
-                val loopCount = max(1, loops.size)
-                val bandW = w / loopCount
-                val passesPerLoop = when (zoneResult.spacing) {
-                    TubingSpacing.SPACING_6_IN -> 6
-                    TubingSpacing.SPACING_9_IN -> 4
-                    TubingSpacing.SPACING_12_IN -> 3
-                }
-
-                loops.forEachIndexed { idx, loop ->
-                    val isSelected = idx == selectedLoopIndex.coerceIn(0, loopCount - 1)
-                    val loopColor = Color(loop.colorArgb)
-                    val strokeAlpha = if (isSelected) 1f else 0.72f
-                    val strokeW = if (isSelected) 6.5f else (4.2f + 1.2f * spacingStrokeRatio)
-
-                    val left = idx * bandW + 8f
-                    val right = (idx + 1) * bandW - 8f
-                    val innerTop = slabTop + 10f
-                    val innerBottom = slabTop + slabH - 10f
-                    val stepX = (right - left) / max(1, passesPerLoop - 1)
-
-                    val path = Path()
-                    val manifoldPortX = w * 0.18f + (w * 0.64f) * ((idx + 0.5f) / loopCount)
-                    path.moveTo(manifoldPortX, headerBandH - 2f)
-                    path.lineTo(left, innerTop)
-
-                    for (p in 0 until passesPerLoop) {
-                        val px = left + p * stepX
-                        if (p % 2 == 0) {
-                            path.lineTo(px, innerBottom)
-                            if (p + 1 < passesPerLoop) {
-                                val nextX = left + (p + 1) * stepX
-                                path.quadraticTo(
-                                    (px + nextX) / 2f,
-                                    innerBottom + 10f,
-                                    nextX,
-                                    innerBottom,
-                                )
-                            }
-                        } else {
-                            path.lineTo(px, innerTop)
-                            if (p + 1 < passesPerLoop) {
-                                val nextX = left + (p + 1) * stepX
-                                path.quadraticTo(
-                                    (px + nextX) / 2f,
-                                    innerTop - 10f,
-                                    nextX,
-                                    innerTop,
-                                )
-                            }
-                        }
-                    }
-                    path.lineTo(manifoldPortX + 8f, headerBandH - 2f)
-
-                    drawPath(
-                        path = path,
-                        color = loopColor.copy(alpha = strokeAlpha),
-                        style = Stroke(
-                            width = strokeW,
-                            cap = StrokeCap.Round,
-                            join = StrokeJoin.Round,
-                            pathEffect = if (loop.exceedsMaxLength) {
-                                PathEffect.dashPathEffect(floatArrayOf(12f, 8f), 0f)
-                            } else {
-                                null
-                            },
-                        ),
-                    )
-
-                    drawCircle(
-                        color = loopColor,
-                        radius = 5.5f,
-                        center = Offset(manifoldPortX, headerBandH * 0.5f),
-                    )
-                }
-            }
-        }
-
         Spacer(modifier = Modifier.height(10.dp))
 
         Row(
@@ -343,6 +154,207 @@ fun SerpentinePexCanvasCard(
             )
         }
     }
+}
+
+@Composable
+private fun EmptyCanvasPlaceholder() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(210.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = stringResource(R.string.canvas_no_zone_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.canvas_no_zone_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ZoneCanvasHeader(zoneResult: ZoneCalculationResult) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = zoneResult.zoneName,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(
+                R.string.zone_card_summary,
+                zoneResult.lengthFt,
+                zoneResult.widthFt,
+                zoneResult.loopCount,
+                zoneResult.totalGpm,
+            ),
+            style = HydroLoopNumericStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SerpentineBlueprintCanvas(
+    zoneResult: ZoneCalculationResult,
+    selectedLoopIndex: Int,
+) {
+    val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+    val slabBg = MaterialTheme.colorScheme.surface
+    val manifoldColor = MaterialTheme.colorScheme.onSurface
+    val spacingStrokeRatio by animateFloatAsState(
+        targetValue = when (zoneResult.spacing) {
+            TubingSpacing.SPACING_6_IN -> 1.0f
+            TubingSpacing.SPACING_9_IN -> 0.72f
+            TubingSpacing.SPACING_12_IN -> 0.5f
+        },
+        animationSpec = spring(stiffness = 380f),
+        label = "spacing_anim",
+    )
+
+    val canvasDesc = "${zoneResult.zoneName} ${zoneResult.loopCount} PEX loops"
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(210.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(slabBg)
+            .border(1.dp, gridColor, RoundedCornerShape(14.dp))
+            .testTag("canvas_serpentine_pex")
+            .semantics { contentDescription = canvasDesc },
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize().padding(14.dp)) {
+            val w = size.width
+            val h = size.height
+            val headerBandH = 22f
+            val slabTop = headerBandH + 14f
+            val slabH = (h - slabTop - 8f).coerceAtLeast(60f)
+
+            drawBlueprintGrid(w = w, slabTop = slabTop, slabH = slabH, gridColor = gridColor)
+            drawRoundRect(
+                color = manifoldColor.copy(alpha = 0.35f),
+                topLeft = Offset(0f, slabTop),
+                size = Size(w, slabH),
+                cornerRadius = CornerRadius(10f, 10f),
+                style = Stroke(width = 2.5f),
+            )
+            drawRoundRect(
+                color = manifoldColor.copy(alpha = 0.85f),
+                topLeft = Offset(w * 0.15f, 2f),
+                size = Size(w * 0.70f, headerBandH - 4f),
+                cornerRadius = CornerRadius(6f, 6f),
+            )
+
+            val loops = zoneResult.loops
+            val loopCount = max(1, loops.size)
+            val bandW = w / loopCount
+            val passesPerLoop = when (zoneResult.spacing) {
+                TubingSpacing.SPACING_6_IN -> 6
+                TubingSpacing.SPACING_9_IN -> 4
+                TubingSpacing.SPACING_12_IN -> 3
+            }
+
+            loops.forEachIndexed { idx, loop ->
+                val isSelected = idx == selectedLoopIndex.coerceIn(0, loopCount - 1)
+                val loopColor = Color(loop.colorArgb)
+                val strokeAlpha = if (isSelected) 1f else 0.72f
+                val strokeW = if (isSelected) 6.5f else (4.2f + 1.2f * spacingStrokeRatio)
+                val left = idx * bandW + 8f
+                val right = (idx + 1) * bandW - 8f
+                val innerTop = slabTop + 10f
+                val innerBottom = slabTop + slabH - 10f
+                val stepX = (right - left) / max(1, passesPerLoop - 1)
+                val manifoldPortX = w * 0.18f + (w * 0.64f) * ((idx + 0.5f) / loopCount)
+                val path = buildSerpentinePath(
+                    manifoldPortX = manifoldPortX,
+                    headerBandH = headerBandH,
+                    left = left,
+                    innerTop = innerTop,
+                    innerBottom = innerBottom,
+                    stepX = stepX,
+                    passesPerLoop = passesPerLoop,
+                )
+                drawPath(
+                    path = path,
+                    color = loopColor.copy(alpha = strokeAlpha),
+                    style = Stroke(
+                        width = strokeW,
+                        cap = StrokeCap.Round,
+                        join = StrokeJoin.Round,
+                        pathEffect = if (loop.exceedsMaxLength) {
+                            PathEffect.dashPathEffect(floatArrayOf(12f, 8f), 0f)
+                        } else {
+                            null
+                        },
+                    ),
+                )
+                drawCircle(
+                    color = loopColor,
+                    radius = 5.5f,
+                    center = Offset(manifoldPortX, headerBandH * 0.5f),
+                )
+            }
+        }
+    }
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawBlueprintGrid(
+    w: Float,
+    slabTop: Float,
+    slabH: Float,
+    gridColor: Color,
+) {
+    val gridStep = 24f
+    var gx = 0f
+    while (gx <= w) {
+        drawLine(color = gridColor, start = Offset(gx, slabTop), end = Offset(gx, slabTop + slabH), strokeWidth = 1f)
+        gx += gridStep
+    }
+    var gy = slabTop
+    while (gy <= slabTop + slabH) {
+        drawLine(color = gridColor, start = Offset(0f, gy), end = Offset(w, gy), strokeWidth = 1f)
+        gy += gridStep
+    }
+}
+
+private fun buildSerpentinePath(
+    manifoldPortX: Float,
+    headerBandH: Float,
+    left: Float,
+    innerTop: Float,
+    innerBottom: Float,
+    stepX: Float,
+    passesPerLoop: Int,
+): Path {
+    val path = Path()
+    path.moveTo(manifoldPortX, headerBandH - 2f)
+    path.lineTo(left, innerTop)
+    for (p in 0 until passesPerLoop) {
+        val px = left + p * stepX
+        if (p % 2 == 0) {
+            path.lineTo(px, innerBottom)
+            if (p + 1 < passesPerLoop) {
+                val nextX = left + (p + 1) * stepX
+                path.quadraticTo((px + nextX) / 2f, innerBottom + 10f, nextX, innerBottom)
+            }
+        } else {
+            path.lineTo(px, innerTop)
+            if (p + 1 < passesPerLoop) {
+                val nextX = left + (p + 1) * stepX
+                path.quadraticTo((px + nextX) / 2f, innerTop - 10f, nextX, innerTop)
+            }
+        }
+    }
+    path.lineTo(manifoldPortX + 8f, headerBandH - 2f)
+    return path
 }
 
 @Composable

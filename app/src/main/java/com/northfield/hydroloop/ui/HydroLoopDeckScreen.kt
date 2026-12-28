@@ -30,13 +30,11 @@ import androidx.compose.material.icons.outlined.FolderCopy
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -114,91 +112,123 @@ fun HydroLoopDeckScreen(
                 )
             },
         ) { innerPadding ->
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item(key = "mode_toggle") {
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        SegmentedButton(
-                            selected = state.canvasMode == CanvasStageMode.SERPENTINE_GRID,
-                            onClick = { viewModel.setCanvasMode(CanvasStageMode.SERPENTINE_GRID) },
-                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_mode_grid"),
-                        ) {
-                            Text(stringResource(R.string.mode_serpentine_grid), maxLines = 1)
-                        }
-                        SegmentedButton(
-                            selected = state.canvasMode == CanvasStageMode.MANIFOLD_DIALS,
-                            onClick = { viewModel.setCanvasMode(CanvasStageMode.MANIFOLD_DIALS) },
-                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_mode_dials"),
-                        ) {
-                            Text(stringResource(R.string.mode_manifold_dials), maxLines = 1)
-                        }
-                    }
-                }
-
-                item(key = "canvas_stage") {
-                    if (state.canvasMode == CanvasStageMode.SERPENTINE_GRID) {
-                        SerpentinePexCanvasCard(
-                            zoneResult = state.selectedZoneResult,
-                            maxLoopCapFt = state.manifoldSummary.maxLoopCapFt,
-                            onSpacingChanged = { viewModel.updateActiveZoneSpacing(it) },
-                        )
-                    } else {
-                        ManifoldDialsCard(summary = state.manifoldSummary)
-                    }
-                }
-
-                item(key = "telemetry_strip") {
-                    HydraulicTelemetryStrip(state = state)
-                }
-
-                item(key = "zones_heading") {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.deck_zones_heading, state.zones.size),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        FilledTonalButton(
-                            onClick = {
-                                viewModel.openSheet(InspectorSheet.ZoneEditor(zone = null, isNew = true))
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_zone_inline"),
-                        ) {
-                            Icon(Icons.Outlined.Add, contentDescription = null)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.action_add_zone))
-                        }
-                    }
-                }
-
-                items(items = state.manifoldSummary.zoneResults, key = { it.zoneId }) { zoneResult ->
-                    val rawZone = state.zones.firstOrNull { it.id == zoneResult.zoneId }
-                    ZonePortDeckCard(
-                        zoneResult = zoneResult,
-                        isSelected = zoneResult.zoneId == state.selectedZoneId,
-                        onSelect = { viewModel.selectZone(zoneResult.zoneId) },
-                        onInspect = {
-                            if (rawZone != null) {
-                                viewModel.openSheet(InspectorSheet.ZoneEditor(zone = rawZone, isNew = false))
-                            }
-                        },
-                    )
-                }
-            }
+            DeckBodyList(
+                state = state,
+                innerPadding = innerPadding,
+                viewModel = viewModel,
+            )
         }
 
         HydroLoopInspectorSheetHost(state = state, viewModel = viewModel)
+    }
+}
+
+@Composable
+private fun DeckBodyList(
+    state: HydroLoopUiState,
+    innerPadding: PaddingValues,
+    viewModel: HydroLoopViewModel,
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item(key = "mode_toggle") {
+            CanvasModeToggleRow(
+                activeMode = state.canvasMode,
+                onSelectMode = { viewModel.setCanvasMode(it) },
+            )
+        }
+
+        item(key = "canvas_stage") {
+            if (state.canvasMode == CanvasStageMode.SERPENTINE_GRID) {
+                SerpentinePexCanvasCard(
+                    zoneResult = state.selectedZoneResult,
+                    maxLoopCapFt = state.manifoldSummary.maxLoopCapFt,
+                    onSpacingChanged = { viewModel.updateActiveZoneSpacing(it) },
+                )
+            } else {
+                ManifoldDialsCard(summary = state.manifoldSummary)
+            }
+        }
+
+        item(key = "telemetry_strip") {
+            HydraulicTelemetryStrip(state = state)
+        }
+
+        item(key = "zones_heading") {
+            ZonesDeckHeader(
+                zoneCount = state.zones.size,
+                onAddZone = { viewModel.openSheet(InspectorSheet.ZoneEditor(zone = null, isNew = true)) },
+            )
+        }
+
+        items(items = state.manifoldSummary.zoneResults, key = { it.zoneId }) { zoneResult ->
+            val rawZone = state.zones.firstOrNull { it.id == zoneResult.zoneId }
+            ZonePortDeckCard(
+                zoneResult = zoneResult,
+                isSelected = zoneResult.zoneId == state.selectedZoneId,
+                onSelect = { viewModel.selectZone(zoneResult.zoneId) },
+                onInspect = {
+                    if (rawZone != null) {
+                        viewModel.openSheet(InspectorSheet.ZoneEditor(zone = rawZone, isNew = false))
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun CanvasModeToggleRow(
+    activeMode: CanvasStageMode,
+    onSelectMode: (CanvasStageMode) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
+            selected = activeMode == CanvasStageMode.SERPENTINE_GRID,
+            onClick = { onSelectMode(CanvasStageMode.SERPENTINE_GRID) },
+            label = { Text(stringResource(R.string.mode_serpentine_grid), maxLines = 1) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_mode_grid"),
+        )
+        FilterChip(
+            selected = activeMode == CanvasStageMode.MANIFOLD_DIALS,
+            onClick = { onSelectMode(CanvasStageMode.MANIFOLD_DIALS) },
+            label = { Text(stringResource(R.string.mode_manifold_dials), maxLines = 1) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_mode_dials"),
+        )
+    }
+}
+
+@Composable
+private fun ZonesDeckHeader(
+    zoneCount: Int,
+    onAddZone: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.deck_zones_heading, zoneCount),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        FilledTonalButton(
+            onClick = onAddZone,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_zone_inline"),
+        ) {
+            Icon(Icons.Outlined.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_add_zone))
+        }
     }
 }
 

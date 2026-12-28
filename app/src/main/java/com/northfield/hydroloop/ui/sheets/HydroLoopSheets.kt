@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.hydroloop.R
+import com.northfield.hydroloop.data.billing.BillingManager
 import com.northfield.hydroloop.domain.AppTier
 import com.northfield.hydroloop.domain.FloorConstruction
 import com.northfield.hydroloop.domain.FloorCovering
@@ -131,7 +132,6 @@ fun HydroLoopInspectorSheetHost(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun ZoneEditorSheetContent(
     initialZone: ZoneInput?,
@@ -183,64 +183,20 @@ private fun ZoneEditorSheetContent(
     )
     Spacer(modifier = Modifier.height(8.dp))
 
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
-            value = lengthText,
-            onValueChange = { lengthText = it },
-            label = { Text(stringResource(R.string.field_length_ft)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_zone_length"),
-        )
-        OutlinedTextField(
-            value = widthText,
-            onValueChange = { widthText = it },
-            label = { Text(stringResource(R.string.field_width_ft)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_zone_width"),
-        )
-    }
-    Spacer(modifier = Modifier.height(8.dp))
-
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
-            value = leaderText,
-            onValueChange = { leaderText = it },
-            label = { Text(stringResource(R.string.field_leader_ft)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_zone_leader"),
-        )
-        OutlinedTextField(
-            value = btuText,
-            onValueChange = { btuText = it },
-            label = { Text(stringResource(R.string.field_target_btu)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_zone_btu"),
-        )
-    }
-    Spacer(modifier = Modifier.height(8.dp))
-
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
-            value = deltaTText,
-            onValueChange = { deltaTText = it },
-            label = { Text(stringResource(R.string.field_delta_t)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_zone_deltat"),
-        )
-        OutlinedTextField(
-            value = capText,
-            onValueChange = { capText = it },
-            label = { Text(stringResource(R.string.field_max_loop_ft)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_max_loop_cap"),
-        )
-    }
+    ZoneDimensionFields(
+        lengthText = lengthText,
+        onLengthChange = { lengthText = it },
+        widthText = widthText,
+        onWidthChange = { widthText = it },
+        leaderText = leaderText,
+        onLeaderChange = { leaderText = it },
+        btuText = btuText,
+        onBtuChange = { btuText = it },
+        deltaTText = deltaTText,
+        onDeltaTChange = { deltaTText = it },
+        capText = capText,
+        onCapChange = { capText = it },
+    )
 
     if (validationError) {
         Spacer(modifier = Modifier.height(6.dp))
@@ -251,6 +207,162 @@ private fun ZoneEditorSheetContent(
         )
     }
 
+    ZoneMaterialSelectors(
+        spacing = spacing,
+        onSpacingChange = { spacing = it },
+        pexSize = pexSize,
+        onPexSizeChange = { pexSize = it },
+        construction = construction,
+        onConstructionChange = { construction = it },
+        covering = covering,
+        onCoveringChange = { covering = it },
+    )
+
+    Spacer(modifier = Modifier.height(16.dp))
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (!isNew && initialZone != null) {
+            OutlinedButton(
+                onClick = { showDeleteConfirm = true },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_zone"),
+            ) {
+                Text(stringResource(R.string.action_delete_zone), color = MaterialTheme.colorScheme.error)
+            }
+        }
+        Button(
+            onClick = {
+                val len = lengthText.toDoubleOrNull() ?: 0.0
+                val wid = widthText.toDoubleOrNull() ?: 0.0
+                val isValid = len > 0.0 && wid > 0.0
+                if (!isValid) {
+                    validationError = true
+                } else {
+                    validationError = false
+                    val leader = leaderText.toDoubleOrNull() ?: 20.0
+                    val btu = btuText.toDoubleOrNull() ?: 24.0
+                    val dt = deltaTText.toDoubleOrNull() ?: 15.0
+                    val cap = capText.toDoubleOrNull() ?: 300.0
+                    onUpdateCap(cap.coerceIn(250.0, 300.0))
+                    val safeName = name.trim().ifBlank { "Zone ${len.toInt()}×${wid.toInt()}" }
+                    onSave(
+                        ZoneInput(
+                            id = zoneId,
+                            name = safeName,
+                            lengthFt = len,
+                            widthFt = wid,
+                            targetBtuPerSqFt = btu.coerceIn(5.0, 60.0),
+                            floorConstruction = construction,
+                            floorCovering = covering,
+                            tubingSpacing = spacing,
+                            pexSize = pexSize,
+                            deltaTF = dt.coerceIn(5.0, 40.0),
+                            leaderLengthFt = leader.coerceIn(0.0, 150.0),
+                        ),
+                    )
+                }
+            },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_save_zone"),
+        ) {
+            Text(stringResource(R.string.action_save_zone))
+        }
+    }
+
+    if (showDeleteConfirm && initialZone != null) {
+        ZoneDeleteConfirmDialog(
+            zoneName = initialZone.name,
+            onDismiss = { showDeleteConfirm = false },
+            onConfirm = {
+                showDeleteConfirm = false
+                onDelete(initialZone.id)
+            },
+        )
+    }
+}
+
+@Composable
+private fun ZoneDimensionFields(
+    lengthText: String,
+    onLengthChange: (String) -> Unit,
+    widthText: String,
+    onWidthChange: (String) -> Unit,
+    leaderText: String,
+    onLeaderChange: (String) -> Unit,
+    btuText: String,
+    onBtuChange: (String) -> Unit,
+    deltaTText: String,
+    onDeltaTChange: (String) -> Unit,
+    capText: String,
+    onCapChange: (String) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = lengthText,
+            onValueChange = onLengthChange,
+            label = { Text(stringResource(R.string.field_length_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_zone_length"),
+        )
+        OutlinedTextField(
+            value = widthText,
+            onValueChange = onWidthChange,
+            label = { Text(stringResource(R.string.field_width_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_zone_width"),
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = leaderText,
+            onValueChange = onLeaderChange,
+            label = { Text(stringResource(R.string.field_leader_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_zone_leader"),
+        )
+        OutlinedTextField(
+            value = btuText,
+            onValueChange = onBtuChange,
+            label = { Text(stringResource(R.string.field_target_btu)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_zone_btu"),
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = deltaTText,
+            onValueChange = onDeltaTChange,
+            label = { Text(stringResource(R.string.field_delta_t)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_zone_deltat"),
+        )
+        OutlinedTextField(
+            value = capText,
+            onValueChange = onCapChange,
+            label = { Text(stringResource(R.string.field_max_loop_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_max_loop_cap"),
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ZoneMaterialSelectors(
+    spacing: TubingSpacing,
+    onSpacingChange: (TubingSpacing) -> Unit,
+    pexSize: PexSize,
+    onPexSizeChange: (PexSize) -> Unit,
+    construction: FloorConstruction,
+    onConstructionChange: (FloorConstruction) -> Unit,
+    covering: FloorCovering,
+    onCoveringChange: (FloorCovering) -> Unit,
+) {
     Spacer(modifier = Modifier.height(12.dp))
     Text(stringResource(R.string.label_tubing_spacing), style = MaterialTheme.typography.titleSmall)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -262,7 +374,7 @@ private fun ZoneEditorSheetContent(
             }
             FilterChip(
                 selected = spacing == option,
-                onClick = { spacing = option },
+                onClick = { onSpacingChange(option) },
                 label = { Text(stringResource(labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
@@ -279,7 +391,7 @@ private fun ZoneEditorSheetContent(
             }
             FilterChip(
                 selected = pexSize == option,
-                onClick = { pexSize = option },
+                onClick = { onPexSizeChange(option) },
                 label = { Text(stringResource(labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
@@ -297,7 +409,7 @@ private fun ZoneEditorSheetContent(
             }
             FilterChip(
                 selected = construction == option,
-                onClick = { construction = option },
+                onClick = { onConstructionChange(option) },
                 label = { Text(stringResource(labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
@@ -317,88 +429,44 @@ private fun ZoneEditorSheetContent(
             }
             FilterChip(
                 selected = covering == option,
-                onClick = { covering = option },
+                onClick = { onCoveringChange(option) },
                 label = { Text(stringResource(labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
     }
+}
 
-    Spacer(modifier = Modifier.height(16.dp))
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (!isNew && initialZone != null) {
-            OutlinedButton(
-                onClick = { showDeleteConfirm = true },
-                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_zone"),
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun ZoneDeleteConfirmDialog(
+    zoneName: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.confirm_delete_title, zoneName),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        text = { Text(stringResource(R.string.confirm_delete_body)) },
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                modifier = Modifier.testTag("btn_confirm_delete"),
             ) {
-                Text(stringResource(R.string.action_delete_zone), color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.action_confirm_delete), color = MaterialTheme.colorScheme.error)
             }
-        }
-        Button(
-            onClick = {
-                val l = lengthText.toDoubleOrNull()
-                val w = widthText.toDoubleOrNull()
-                val leader = leaderText.toDoubleOrNull() ?: 20.0
-                val btu = btuText.toDoubleOrNull() ?: 24.0
-                val dt = deltaTText.toDoubleOrNull() ?: 15.0
-                val cap = capText.toDoubleOrNull() ?: 300.0
-                if (l == null || w == null || l <= 0.0 || w <= 0.0) {
-                    validationError = true
-                } else {
-                    validationError = false
-                    onUpdateCap(cap.coerceIn(250.0, 300.0))
-                    val safeName = name.trim().ifBlank { "Zone ${l.toInt()}×${w.toInt()}" }
-                    onSave(
-                        ZoneInput(
-                            id = zoneId,
-                            name = safeName,
-                            lengthFt = l,
-                            widthFt = w,
-                            targetBtuPerSqFt = btu.coerceIn(5.0, 60.0),
-                            floorConstruction = construction,
-                            floorCovering = covering,
-                            tubingSpacing = spacing,
-                            pexSize = pexSize,
-                            deltaTF = dt.coerceIn(5.0, 40.0),
-                            leaderLengthFt = leader.coerceIn(0.0, 150.0),
-                        ),
-                    )
-                }
-            },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_save_zone"),
-        ) {
-            Text(stringResource(R.string.action_save_zone))
-        }
-    }
-
-    if (showDeleteConfirm && initialZone != null) {
-        AlertDialog(
-            onDismissRequest = { showDeleteConfirm = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.confirm_delete_title, initialZone.name),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            text = { Text(stringResource(R.string.confirm_delete_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showDeleteConfirm = false
-                        onDelete(initialZone.id)
-                    },
-                    modifier = Modifier.testTag("btn_confirm_delete"),
-                ) {
-                    Text(stringResource(R.string.action_confirm_delete), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-            },
-        )
-    }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -485,7 +553,6 @@ private fun CutListSheetContent(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProjectsAndGlycolSheetContent(
     state: HydroLoopUiState,
@@ -514,42 +581,7 @@ private fun ProjectsAndGlycolSheetContent(
         Spacer(modifier = Modifier.height(8.dp))
     }
 
-    state.projects.forEach { proj ->
-        val isActive = proj.id == state.activeProject?.id
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 4.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(
-                    if (isActive) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    },
-                )
-                .clickable { viewModel.selectProject(proj.id) }
-                .padding(horizontal = 12.dp, vertical = 12.dp)
-                .testTag("project_item_${proj.id}"),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = proj.name,
-                style = MaterialTheme.typography.titleSmall,
-                color = if (isActive) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-            )
-            Text(
-                text = "${proj.maxLoopCapFt.toInt()} ft",
-                style = HydroLoopNumericStyle,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
+    ProjectListSection(state = state, onSelectProject = { viewModel.selectProject(it) })
 
     Spacer(modifier = Modifier.height(10.dp))
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -571,6 +603,77 @@ private fun ProjectsAndGlycolSheetContent(
         }
     }
 
+    GlycolAndMatrixSection(
+        state = state,
+        onSelectGlycol = { viewModel.updateActiveProjectGlycol(it) },
+    )
+
+    Spacer(modifier = Modifier.height(12.dp))
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedButton(
+            onClick = { viewModel.exportBackupJson() },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.action_export_json))
+        }
+        OutlinedButton(
+            onClick = { importLauncher.launch(arrayOf("application/json")) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.action_import_json))
+        }
+    }
+}
+
+@Composable
+private fun ProjectListSection(
+    state: HydroLoopUiState,
+    onSelectProject: (String) -> Unit,
+) {
+    state.projects.forEach { proj ->
+        val isActive = proj.id == state.activeProject?.id
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(
+                    if (isActive) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                )
+                .clickable { onSelectProject(proj.id) }
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+                .testTag("project_item_${proj.id}"),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = proj.name,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (isActive) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+            )
+            Text(
+                text = "${proj.maxLoopCapFt.toInt()} ft",
+                style = HydroLoopNumericStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GlycolAndMatrixSection(
+    state: HydroLoopUiState,
+    onSelectGlycol: (GlycolMix) -> Unit,
+) {
     Spacer(modifier = Modifier.height(14.dp))
     Text(stringResource(R.string.label_active_glycol), style = MaterialTheme.typography.titleSmall)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -583,7 +686,7 @@ private fun ProjectsAndGlycolSheetContent(
             }
             FilterChip(
                 selected = state.manifoldSummary.glycolMix == mix,
-                onClick = { viewModel.updateActiveProjectGlycol(mix) },
+                onClick = { onSelectGlycol(mix) },
                 label = { Text(stringResource(labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
@@ -610,22 +713,6 @@ private fun ProjectsAndGlycolSheetContent(
                 style = HydroLoopNumericStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-    }
-
-    Spacer(modifier = Modifier.height(12.dp))
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedButton(
-            onClick = { viewModel.exportBackupJson() },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-        ) {
-            Text(stringResource(R.string.action_export_json))
-        }
-        OutlinedButton(
-            onClick = { importLauncher.launch(arrayOf("application/json")) },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-        ) {
-            Text(stringResource(R.string.action_import_json))
         }
     }
 }
@@ -739,6 +826,45 @@ private fun ProAndSyncSheetContent(
     )
     Spacer(modifier = Modifier.height(12.dp))
 
+    BillingOffersSection(
+        state = state,
+        onPurchase = { id -> if (activity != null) viewModel.purchasePlan(activity, id) },
+        onRestore = { viewModel.restorePurchases() },
+    )
+
+    Spacer(modifier = Modifier.height(14.dp))
+    HorizontalDivider()
+    Spacer(modifier = Modifier.height(12.dp))
+
+    CloudSyncSection(
+        state = state,
+        onSignIn = { viewModel.signInWithGoogle(context) },
+        onSyncNow = { viewModel.syncNow() },
+        onSignOut = { viewModel.signOut() },
+    )
+
+    Spacer(modifier = Modifier.height(14.dp))
+    HorizontalDivider()
+    Spacer(modifier = Modifier.height(12.dp))
+
+    PreferencesSection(
+        state = state,
+        onDynamicColorChanged = { viewModel.setUseDynamicColor(it) },
+        onProPreviewChanged = { viewModel.setProPreviewEnabled(it) },
+        onOpenPrivacy = {
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)))
+            }
+        },
+    )
+}
+
+@Composable
+private fun BillingOffersSection(
+    state: HydroLoopUiState,
+    onPurchase: (String) -> Unit,
+    onRestore: () -> Unit,
+) {
     if (state.preferences.hasProAccess) {
         Box(
             modifier = Modifier
@@ -758,8 +884,8 @@ private fun ProAndSyncSheetContent(
 
     state.billing.offers.forEach { offer ->
         val titleRes = when (offer.productId) {
-            com.northfield.hydroloop.data.billing.BillingManager.SKU_MONTHLY -> R.string.plan_monthly_title
-            com.northfield.hydroloop.data.billing.BillingManager.SKU_YEARLY -> R.string.plan_yearly_title
+            BillingManager.SKU_MONTHLY -> R.string.plan_monthly_title
+            BillingManager.SKU_YEARLY -> R.string.plan_yearly_title
             else -> R.string.plan_lifetime_title
         }
         Row(
@@ -789,7 +915,7 @@ private fun ProAndSyncSheetContent(
             }
             Spacer(modifier = Modifier.width(8.dp))
             Button(
-                onClick = { if (activity != null) viewModel.purchasePlan(activity, offer.productId) },
+                onClick = { onPurchase(offer.productId) },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("btn_buy_${offer.productId}"),
             ) {
                 Text(stringResource(R.string.action_subscribe))
@@ -804,16 +930,20 @@ private fun ProAndSyncSheetContent(
 
     Spacer(modifier = Modifier.height(6.dp))
     OutlinedButton(
-        onClick = { viewModel.restorePurchases() },
+        onClick = onRestore,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_restore_purchases"),
     ) {
         Text(stringResource(R.string.action_restore_purchases))
     }
+}
 
-    Spacer(modifier = Modifier.height(14.dp))
-    HorizontalDivider()
-    Spacer(modifier = Modifier.height(12.dp))
-
+@Composable
+private fun CloudSyncSection(
+    state: HydroLoopUiState,
+    onSignIn: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
     Text(stringResource(R.string.section_cloud_sync), style = MaterialTheme.typography.titleMedium)
     Spacer(modifier = Modifier.height(4.dp))
     if (state.cloudSync.signedInEmail == null) {
@@ -824,7 +954,7 @@ private fun ProAndSyncSheetContent(
         )
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(
-            onClick = { viewModel.signInWithGoogle(context) },
+            onClick = onSignIn,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_google_signin"),
         ) {
             Text(stringResource(R.string.action_sign_in_google))
@@ -837,23 +967,28 @@ private fun ProAndSyncSheetContent(
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
-                onClick = { viewModel.syncNow() },
+                onClick = onSyncNow,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.action_sync_now))
             }
             OutlinedButton(
-                onClick = { viewModel.signOut() },
+                onClick = onSignOut,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.action_sign_out))
             }
         }
     }
+}
 
-    Spacer(modifier = Modifier.height(14.dp))
-    HorizontalDivider()
-    Spacer(modifier = Modifier.height(12.dp))
+@Composable
+private fun PreferencesSection(
+    state: HydroLoopUiState,
+    onDynamicColorChanged: (Boolean) -> Unit,
+    onProPreviewChanged: (Boolean) -> Unit,
+    onOpenPrivacy: () -> Unit,
+) {
     Text(stringResource(R.string.section_preferences), style = MaterialTheme.typography.titleMedium)
 
     Row(
@@ -868,7 +1003,7 @@ private fun ProAndSyncSheetContent(
         )
         Switch(
             checked = state.preferences.useDynamicColor,
-            onCheckedChange = { viewModel.setUseDynamicColor(it) },
+            onCheckedChange = onDynamicColorChanged,
             modifier = Modifier.testTag("switch_dynamic_color"),
         )
     }
@@ -885,17 +1020,13 @@ private fun ProAndSyncSheetContent(
         )
         Switch(
             checked = state.preferences.isProPreviewEnabled,
-            onCheckedChange = { viewModel.setProPreviewEnabled(it) },
+            onCheckedChange = onProPreviewChanged,
             modifier = Modifier.testTag("switch_pro_preview"),
         )
     }
 
     TextButton(
-        onClick = {
-            runCatching {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)))
-            }
-        },
+        onClick = onOpenPrivacy,
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
         Text(stringResource(R.string.action_privacy_policy))
