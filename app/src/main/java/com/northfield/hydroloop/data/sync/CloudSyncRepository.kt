@@ -28,6 +28,15 @@ data class CloudSyncState(
     val statusMessage: String? = null,
 )
 
+data class SyncProjectPayload(
+    val projectId: String,
+    val projectName: String,
+    val glycolMix: GlycolMix,
+    val maxLoopCapFt: Double,
+    val zones: List<ZoneInput>,
+    val backupJson: String,
+)
+
 class CloudSyncRepository(private val context: Context) {
 
     private val _state = MutableStateFlow(CloudSyncState())
@@ -99,14 +108,13 @@ class CloudSyncRepository(private val context: Context) {
         }
     }
 
-    suspend fun syncProject(
-        projectId: String,
-        projectName: String,
-        glycolMix: GlycolMix,
-        maxLoopCapFt: Double,
-        zones: List<ZoneInput>,
-        backupJson: String,
-    ): Result<Long> = withContext(Dispatchers.IO) {
+    suspend fun syncProject(payload: SyncProjectPayload): Result<Long> = withContext(Dispatchers.IO) {
+        val projectId = payload.projectId
+        val projectName = payload.projectName
+        val glycolMix = payload.glycolMix
+        val maxLoopCapFt = payload.maxLoopCapFt
+        val zones = payload.zones
+        val backupJson = payload.backupJson
         val auth = getTenantAuth()
         val firestore = getNamedFirestore()
         val uid = auth?.currentUser?.uid

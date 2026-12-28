@@ -22,6 +22,7 @@ import com.northfield.hydroloop.data.prefs.AppPreferences
 import com.northfield.hydroloop.data.prefs.UserPreferencesState
 import com.northfield.hydroloop.data.sync.CloudSyncRepository
 import com.northfield.hydroloop.data.sync.CloudSyncState
+import com.northfield.hydroloop.data.sync.SyncProjectPayload
 import com.northfield.hydroloop.domain.AppTier
 import com.northfield.hydroloop.domain.CutListExporter
 import com.northfield.hydroloop.domain.FloorConstruction
@@ -612,12 +613,14 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
                 zones = state.zones,
             )
             val res = cloudSyncRepo.syncProject(
-                projectId = activeProj.id,
-                projectName = activeProj.name,
-                glycolMix = state.manifoldSummary.glycolMix,
-                maxLoopCapFt = activeProj.maxLoopCapFt,
-                zones = state.zones,
-                backupJson = backupJson,
+                SyncProjectPayload(
+                    projectId = activeProj.id,
+                    projectName = activeProj.name,
+                    glycolMix = state.manifoldSummary.glycolMix,
+                    maxLoopCapFt = activeProj.maxLoopCapFt,
+                    zones = state.zones,
+                    backupJson = backupJson,
+                ),
             )
             res.onSuccess { ts ->
                 prefs.setLastSyncEpochMs(ts)
