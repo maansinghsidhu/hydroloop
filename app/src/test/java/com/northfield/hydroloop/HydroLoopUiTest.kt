@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.hydroloop.ui.HydroLoopDeckScreen
@@ -15,8 +16,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp-xxhdpi")
 class HydroLoopUiTest {
 
     @get:Rule
@@ -44,8 +47,11 @@ class HydroLoopUiTest {
         composeRule.onNodeWithTag("canvas_serpentine_pex").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_spacing_6").performClick()
         composeRule.onNodeWithTag("btn_mode_dials").performClick()
-        composeRule.onNodeWithTag("canvas_manifold_dials").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_mode_grid").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) {
+            composeRule.onAllNodesWithTag("canvas_manifold_dials").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("canvas_manifold_dials").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_mode_grid").performScrollTo().performClick()
 
         // Open Add Zone bottom sheet and save a new zone
         composeRule.onNodeWithTag("dock_add_zone").performClick()
@@ -53,13 +59,13 @@ class HydroLoopUiTest {
             composeRule.onAllNodesWithTag("input_zone_name").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_zone_name").performTextReplacement("Garage Apron")
-        composeRule.onNodeWithTag("btn_save_zone").performClick()
+        composeRule.onNodeWithTag("btn_save_zone").performScrollTo().performClick()
 
         // Open Pro & Sync sheet and enable Pro Preview
         composeRule.onNodeWithTag("btn_open_settings").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("switch_pro_preview").performClick()
+        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
     }
 }

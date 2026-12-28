@@ -23,10 +23,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -458,7 +458,7 @@ private fun InspectorActionDock(
                 modifier = Modifier.weight(1f),
             )
             DockPillButton(
-                icon = { Icon(Icons.Outlined.ReceiptLong, contentDescription = null) },
+                icon = { Icon(Icons.AutoMirrored.Outlined.ReceiptLong, contentDescription = null) },
                 label = stringResource(R.string.action_cut_list),
                 tag = "dock_cut_list",
                 onClick = onOpenCutList,
