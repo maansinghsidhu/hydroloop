@@ -456,13 +456,18 @@ private fun ZoneDeleteConfirmDialog(
         confirmButton = {
             TextButton(
                 onClick = onConfirm,
-                modifier = Modifier.testTag("btn_confirm_delete"),
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_confirm_delete"),
             ) {
                 Text(stringResource(R.string.action_confirm_delete), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -635,6 +640,7 @@ private fun ProjectListSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .padding(vertical = 4.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(
@@ -658,6 +664,7 @@ private fun ProjectListSection(
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 },
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             Text(
                 text = "${proj.maxLoopCapFt.toInt()} ft",
@@ -706,7 +713,11 @@ private fun GlycolAndMatrixSection(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(stringResource(labelRes), style = HydroLoopNumericStyle.copy(fontWeight = FontWeight.Bold))
+            Text(
+                text = stringResource(labelRes),
+                style = HydroLoopNumericStyle.copy(fontWeight = FontWeight.Bold),
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+            )
             Text(
                 text = "${String.format(Locale.US, "%.0f", row.totalTubingFt)} ft · ${row.loopCount}L · " +
                     "$${String.format(Locale.US, "%.0f", row.estimatedMaterialUsd)}",
@@ -743,20 +754,20 @@ private fun AiAdvisorSheetContent(
     )
     Spacer(modifier = Modifier.height(12.dp))
 
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(
             onClick = {
                 photoPicker.launch(
                     PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                 )
             },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_pick_manifold_photo"),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_pick_manifold_photo"),
         ) {
             Text(stringResource(R.string.action_pick_photo))
         }
         OutlinedButton(
             onClick = { viewModel.analyzePhotoUri(null) },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_analyze_sample"),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_analyze_sample"),
         ) {
             Text(stringResource(R.string.action_analyze_sample))
         }
@@ -910,7 +921,11 @@ private fun BillingOffersSection(
                 Text(
                     offer.formattedPrice,
                     style = HydroLoopNumericStyle.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = if (offer.isBestValue) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
                 )
             }
             Spacer(modifier = Modifier.width(8.dp))

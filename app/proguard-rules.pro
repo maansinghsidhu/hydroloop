@@ -4,9 +4,7 @@
 
 # Kotlinx Serialization
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
--keepclassmembers class * {
-    @kotlinx.serialization.Serializable <fields>;
-}
+-keep @kotlinx.serialization.Serializable class * { *; }
 -keep,includedescriptorclasses class com.northfield.hydroloop.**$$serializer { *; }
 -keepclassmembers class com.northfield.hydroloop.** {
     *** Companion;
