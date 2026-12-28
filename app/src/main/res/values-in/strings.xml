@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">Pembagi Jalur Lantai Radiant &amp; Pengatur Manifold</string>
+
+    <string name="shortcut_loop_canvas">Kanvas Jalur</string>
+    <string name="shortcut_manifold_dials">Dial Manifold</string>
+    <string name="shortcut_cut_list">Ekspor Daftar Potong</string>
+
+    <string name="widget_description">Tabel penyeimbangan manifold aktif yang menampilkan Port #, Target GPM, dan Putaran Katup.</string>
+    <string name="widget_title">Keseimbangan Manifold</string>
+    <string name="widget_empty">Buka HydroLoop untuk menambahkan zona</string>
+    <string name="widget_port_col">Port</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">Putaran</string>
+    <string name="widget_summary_line">%1$d port · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">GRATIS</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_preview">PRATINJAU PRO</string>
+
+    <string name="mode_serpentine_grid">Kisi Serpentine</string>
+    <string name="mode_manifold_dials">Dial Manifold</string>
+
+    <string name="spacing_6_in">6\" OC</string>
+    <string name="spacing_9_in">9\" OC</string>
+    <string name="spacing_12_in">12\" OC</string>
+
+    <string name="metric_total_pex">Total PEX</string>
+    <string name="metric_loops">Jalur</string>
+    <string name="metric_flow">Aliran</string>
+    <string name="metric_head_loss">Head</string>
+    <string name="metric_coils">Koil (300 kaki)</string>
+    <string name="metric_btu">Keluaran</string>
+    <string name="unit_ft_value">%1$.0f kaki</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f kaki</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">Jalur %1$d · %2$.0f kaki</string>
+    <string name="canvas_max_cap_warning">Melebihi batas %1$d kaki — tambahkan pembagi atau kurangi jalur utama</string>
+    <string name="canvas_no_zone_title">Belum ada zona radiant</string>
+    <string name="canvas_no_zone_subtitle">Tambahkan zona pelat atau balok pertama Anda untuk menghasilkan sirkuit PEX serpentine dan putaran manifold.</string>
+
+    <string name="deck_zones_heading">Zona Manifold (%1$d)</string>
+    <string name="action_add_zone">Tambah Zona</string>
+    <string name="action_cut_list">Daftar Potong</string>
+    <string name="action_projects">Proyek</string>
+    <string name="action_ai_advisor">Foto AI</string>
+    <string name="action_pro_settings">Pro &amp; Sinkronisasi</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f kaki · %3$d jalur · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">Target %1$.0f melebihi batas aman %2$.0f BTU/hr·ft² untuk %3$s</string>
+
+    <string name="sheet_zone_title">Geometri Zona &amp; Inspektur Pelat</string>
+    <string name="sheet_zone_new_title">Zona Radiant Baru</string>
+    <string name="field_zone_name">Nama Zona</string>
+    <string name="field_length_ft">Panjang (kaki)</string>
+    <string name="field_width_ft">Lebar (kaki)</string>
+    <string name="field_leader_ft">Panjang Utama Manifold (kaki)</string>
+    <string name="field_target_btu">Beban Target (BTU/hr·ft²)</string>
+    <string name="field_delta_t">Desain ΔT (°F)</string>
+    <string name="field_max_loop_ft">Batas Panjang Jalur Maks (kaki)</string>
+    <string name="label_floor_construction">Konstruksi Pelat / Subfloor</string>
+    <string name="label_floor_covering">Penutup Lantai (Nilai R)</string>
+    <string name="label_pex_size">Ukuran PEX Penghalang O2</string>
+    <string name="label_tubing_spacing">Jarak Pipa</string>
+    <string name="action_save_zone">Simpan Zona</string>
+    <string name="action_delete_zone">Hapus Zona</string>
+    <string name="confirm_delete_title">Hapus %1$s?</string>
+    <string name="confirm_delete_body">Ini akan menghapus zona dan port manifold-nya dari proyek aktif.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm_delete">Hapus</string>
+
+    <string name="construction_slab">Pelat di atas Tanah (R-0.8)</string>
+    <string name="construction_thin_pour">Gypcrete Tuang Tipis (R-1.2)</string>
+    <string name="construction_staple_up">Staple-Up Balok (R-2.1)</string>
+
+    <string name="covering_tile">Ubin Keramik / Porselen (R-0.2)</string>
+    <string name="covering_lvp">Papan Vinil Mewah (R-0.5)</string>
+    <string name="covering_engineered_wood">Kayu Rekayasa (R-0.8)</string>
+    <string name="covering_hardwood">Kayu Keras Solid (R-1.1)</string>
+    <string name="covering_carpet">Karpet &amp; Alas (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (ID 0.475\")</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (ID 0.574\")</string>
+
+    <string name="glycol_water" formatted="false">100% Air (0% Glikol)</string>
+    <string name="glycol_pg30" formatted="false">30% Propilen Glikol</string>
+    <string name="glycol_pg40" formatted="false">40% Propilen Glikol</string>
+    <string name="glycol_eg30" formatted="false">30% Etilen Glikol</string>
+
+    <string name="sheet_cutlist_title">Daftar Potong Manifold &amp; Tabel Keseimbangan</string>
+    <string name="cutlist_coil_summary">Pesanan PEX: %1$d× koil 300 kaki (atau %2$d× spul 1000 kaki)</string>
+    <string name="action_share_text">Bagikan Daftar Potong</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_export_pdf">Ekspor PDF Bermerek (Pro)</string>
+    <string name="export_success_csv">Daftar potong CSV siap dibagikan</string>
+    <string name="export_success_pdf">Spesifikasi keseimbangan PDF bermerek siap</string>
+    <string name="export_error_generic">Tidak dapat menghasilkan file ekspor. Coba lagi.</string>
+
+    <string name="sheet_projects_title">Pekerjaan Bangunan &amp; Matriks Glikol</string>
+    <string name="label_active_glycol">Campuran Cairan &amp; Glikol</string>
+    <string name="label_spacing_matrix">Matriks Biaya Jarak 6\" / 9\" / 12\"</string>
+    <string name="action_new_project">Proyek Bangunan Baru</string>
+    <string name="field_project_name">Nama Bangunan / Proyek</string>
+    <string name="action_create_project">Buat Proyek</string>
+    <string name="action_import_json">Impor Cadangan JSON</string>
+    <string name="action_export_json">Ekspor Cadangan JSON</string>
+    <string name="pro_lock_multi_project">Versi gratis mencakup 1 proyek aktif. Tingkatkan ke Pro untuk pekerjaan multi-bangunan tak terbatas, preset glikol, dan matriks jarak.</string>
+    <string name="import_success">Cadangan proyek berhasil diimpor</string>
+    <string name="import_error">File cadangan proyek tidak valid atau terlalu besar</string>
+
+    <string name="sheet_ai_title">Penasihat Foto-ke-Keseimbangan AI</string>
+    <string name="sheet_ai_subtitle">Pilih foto manifold atau sketsa denah untuk memperkirakan zona, nilai R lantai, dan target ΔT.</string>
+    <string name="action_pick_photo">Pilih Foto Manifold / Sketsa</string>
+    <string name="action_analyze_sample">Jalankan Audit Hidrolik Sampel</string>
+    <string name="ai_analyzing">Menganalisis manifold &amp; denah dengan Gemini…</string>
+    <string name="ai_preview_badge">Mode Pratinjau Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="action_apply_ai_zones">Terapkan Zona yang Disarankan</string>
+    <string name="ai_applied_toast">Parameter zona yang direkomendasikan AI diterapkan</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro &amp; Sinkronisasi Cloud</string>
+    <string name="pro_benefits_summary">Buka kunci pekerjaan multi-bangunan tak terbatas, preset glikol, matriks biaya jarak, jadwal PDF bermerek, analisis foto AI, dan cadangan cloud terenkripsi.</string>
+    <string name="plan_monthly_title">Pro Bulanan</string>
+    <string name="plan_yearly_title">Pro Tahunan · Nilai Terbaik</string>
+    <string name="plan_lifetime_title">Pro Seumur Hidup</string>
+    <string name="action_subscribe">Lanjutkan</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="pro_active_banner">HydroLoop Pro Aktif — Semua alat teknik terbuka.</string>
+
+    <string name="section_cloud_sync">Sinkronisasi Cloud Multi-Perangkat Opsional</string>
+    <string name="sync_signed_out_note" formatted="false">Berfungsi 100% offline tanpa login. Masuk secara opsional untuk mencadangkan proyek ke brankas penyewa pribadi Anda.</string>
+    <string name="action_sign_in_google">Masuk dengan Google</string>
+    <string name="action_sync_now">Sinkronkan Proyek Sekarang</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="sync_status_signed_in">Masuk sebagai %1$s</string>
+
+    <string name="section_preferences">Pengaturan Teknik &amp; Tampilan</string>
+    <string name="pref_dynamic_color">Warna Dinamis Material You</string>
+    <string name="pref_pro_preview">Mode Debug / Uji Pratinjau Pro</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+    <string name="action_close">Tutup</string>
+
+    <string name="validation_positive_number">Masukkan nilai lebih besar dari 0</string>
+    <string name="default_project_name">Pelat Hunian Nordic</string>
+    <string name="default_zone_1">Pelat Ruang Keluarga &amp; Dapur</string>
+    <string name="default_zone_2">Kamar Mandi Utama &amp; Pintu Masuk</string>
+    <string name="error_generic_retry">Coba Lagi</string>
+</resources>

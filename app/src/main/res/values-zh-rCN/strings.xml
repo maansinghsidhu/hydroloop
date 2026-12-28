@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">地板辐射采暖回路分配器与分水器平衡器</string>
+
+    <string name="shortcut_loop_canvas">回路画布</string>
+    <string name="shortcut_manifold_dials">分水器旋钮</string>
+    <string name="shortcut_cut_list">下料清单导出</string>
+
+    <string name="widget_description">显示端口号、目标 GPM 和阀门圈数的活动分水器平衡表。</string>
+    <string name="widget_title">分水器平衡</string>
+    <string name="widget_empty">打开 HydroLoop 以添加分区</string>
+    <string name="widget_port_col">端口</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">圈数</string>
+    <string name="widget_summary_line">%1$d 个端口 · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">免费版</string>
+    <string name="tier_badge_pro">专业版</string>
+    <string name="tier_badge_preview">专业预览</string>
+
+    <string name="mode_serpentine_grid">蛇形网格</string>
+    <string name="mode_manifold_dials">分水器旋钮</string>
+
+    <string name="spacing_6_in">间距 6\"</string>
+    <string name="spacing_9_in">间距 9\"</string>
+    <string name="spacing_12_in">间距 12\"</string>
+
+    <string name="metric_total_pex">PEX 总长</string>
+    <string name="metric_loops">回路数</string>
+    <string name="metric_flow">流量</string>
+    <string name="metric_head_loss">扬程损失</string>
+    <string name="metric_coils">盘管 (300英尺)</string>
+    <string name="metric_btu">散热量</string>
+    <string name="unit_ft_value">%1$.0f 英尺</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f 英尺</string>
+    <string name="unit_turns_value">%1$.2f 圈</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">回路 %1$d · %2$.0f 英尺</string>
+    <string name="canvas_max_cap_warning">超出 %1$d 英尺上限 — 请添加分流或缩短主管段</string>
+    <string name="canvas_no_zone_title">暂无辐射供暖分区</string>
+    <string name="canvas_no_zone_subtitle">添加您的第一个地面或搁栅分区，以生成蛇形 PEX 回路和分水器调节圈数。</string>
+
+    <string name="deck_zones_heading">分水器分区 (%1$d)</string>
+    <string name="action_add_zone">添加分区</string>
+    <string name="action_cut_list">下料清单</string>
+    <string name="action_projects">项目管理</string>
+    <string name="action_ai_advisor">AI 识图</string>
+    <string name="action_pro_settings">专业与同步</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f 英尺 · %3$d 个回路 · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">目标热流密度 %1$.0f 超过了 %3$s 的安全上限 %2$.0f BTU/hr·ft²</string>
+
+    <string name="sheet_zone_title">分区几何形状与地面构造检查器</string>
+    <string name="sheet_zone_new_title">新建辐射分区</string>
+    <string name="field_zone_name">分区名称</string>
+    <string name="field_length_ft">长度 (英尺)</string>
+    <string name="field_width_ft">宽度 (英尺)</string>
+    <string name="field_leader_ft">分水器主管段长度 (英尺)</string>
+    <string name="field_target_btu">目标热负荷 (BTU/hr·ft²)</string>
+    <string name="field_delta_t">设计温差 ΔT (°F)</string>
+    <string name="field_max_loop_ft">单回路最大长度上限 (英尺)</string>
+    <string name="label_floor_construction">地面 / 基层结构</string>
+    <string name="label_floor_covering">面层地板 (R值)</string>
+    <string name="label_pex_size">阻氧 PEX 管径</string>
+    <string name="label_tubing_spacing">布管间距</string>
+    <string name="action_save_zone">保存分区</string>
+    <string name="action_delete_zone">删除分区</string>
+    <string name="confirm_delete_title">确认删除 %1$s？</string>
+    <string name="confirm_delete_body">这将在当前项目中移除该分区及其分水器端口。</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm_delete">删除</string>
+
+    <string name="construction_slab">绝热层上混凝土板 (R-0.8)</string>
+    <string name="construction_thin_pour">薄层石膏自流平 (R-1.2)</string>
+    <string name="construction_staple_up">搁栅悬挂卡钉式 (R-2.1)</string>
+
+    <string name="covering_tile">陶瓷 / 瓷砖 (R-0.2)</string>
+    <string name="covering_lvp">豪华锁扣石塑地板 LVP (R-0.5)</string>
+    <string name="covering_engineered_wood">复合实木地板 (R-0.8)</string>
+    <string name="covering_hardwood">传统实木地板 (R-1.1)</string>
+    <string name="covering_carpet">地毯及垫层 (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (内径 0.475\")</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (内径 0.574\")</string>
+
+    <string name="glycol_water" formatted="false">100% 水 (0% 乙二醇)</string>
+    <string name="glycol_pg30" formatted="false">30% 丙二醇</string>
+    <string name="glycol_pg40" formatted="false">40% 丙二醇</string>
+    <string name="glycol_eg30" formatted="false">30% 乙二醇</string>
+
+    <string name="sheet_cutlist_title">分水器下料清单与平衡表</string>
+    <string name="cutlist_coil_summary">PEX 订购: %1$d 盘× 300英尺盘管 (或 %2$d 卷× 1000英尺大卷)</string>
+    <string name="action_share_text">分享下料清单</string>
+    <string name="action_export_csv">导出 CSV表格</string>
+    <string name="action_export_pdf">导出带标志的 PDF规格书 (专业版)</string>
+    <string name="export_success_csv">CSV 下料清单已准备好分享</string>
+    <string name="export_success_pdf">专业 PDF 平衡规格书已准备就绪</string>
+    <string name="export_error_generic">无法生成导出文件，请重试。</string>
+
+    <string name="sheet_projects_title">建筑项目与乙二醇矩阵</string>
+    <string name="label_active_glycol">流体与乙二醇混合比</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" 间距成本对比矩阵</string>
+    <string name="action_new_project">新建建筑项目</string>
+    <string name="field_project_name">建筑 / 项目名称</string>
+    <string name="action_create_project">创建项目</string>
+    <string name="action_import_json">导入备份 JSON</string>
+    <string name="action_export_json">导出备份 JSON</string>
+    <string name="pro_lock_multi_project">免费版包含 1 个活动项目。升级至专业版以解锁无限多建筑项目、乙二醇预设及布管间距矩阵。</string>
+    <string name="import_success">项目备份已成功导入</string>
+    <string name="import_error">无效或超出大小限制的项目备份文件</string>
+
+    <string name="sheet_ai_title">AI 识图分水器平衡顾问</string>
+    <string name="sheet_ai_subtitle">选择分水器或平面图草图照片，即可自动估算分区、面层地板 R 值及温差 ΔT 目标。</string>
+    <string name="action_pick_photo">选择分水器 / 草图照片</string>
+    <string name="action_analyze_sample">运行示例水力审计</string>
+    <string name="ai_analyzing">正在使用 Gemini 分析分水器与平面图…</string>
+    <string name="ai_preview_badge">离线预览模式</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 实时在线</string>
+    <string name="action_apply_ai_zones">应用推荐分区</string>
+    <string name="ai_applied_toast">已应用 AI 推荐的分区参数</string>
+
+    <string name="sheet_pro_title">HydroLoop 专业版与云同步</string>
+    <string name="pro_benefits_summary">解锁无限多建筑项目、乙二醇预设、布管间距成本矩阵、带标志的 PDF 调度表、AI 识图分析器以及加密云端备份。</string>
+    <string name="plan_monthly_title">按月专业版</string>
+    <string name="plan_yearly_title">按年专业版 · 超值推荐</string>
+    <string name="plan_lifetime_title">永久买断专业版</string>
+    <string name="action_subscribe">继续</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="pro_active_banner">HydroLoop 专业版已激活 — 所有工程工具均已解锁。</string>
+
+    <string name="section_cloud_sync">可选的多设备云端同步</string>
+    <string name="sync_signed_out_note" formatted="false">100% 离线运行且无需登录。您可以选择登录，将项目备份至您的私有租户保险库。</string>
+    <string name="action_sign_in_google">使用 Google 账号登录</string>
+    <string name="action_sync_now">立即同步项目</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="sync_status_signed_in">已登录为 %1$s</string>
+
+    <string name="section_preferences">工程与显示设置</string>
+    <string name="pref_dynamic_color">Material You 动态取色</string>
+    <string name="pref_pro_preview">调试 / 测试专业版预览模式</string>
+    <string name="action_privacy_policy">隐私政策</string>
+    <string name="action_close">关闭</string>
+
+    <string name="validation_positive_number">请输入大于 0 的数值</string>
+    <string name="default_project_name">北欧住宅地暖项目</string>
+    <string name="default_zone_1">客厅与厨房地面</string>
+    <string name="default_zone_2">主卫与玄关</string>
+    <string name="error_generic_retry">重试</string>
+</resources>

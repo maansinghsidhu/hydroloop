@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">床暖房ループ分割・ヘニホルドバランサー</string>
+
+    <string name="shortcut_loop_canvas">ループキャンバス</string>
+    <string name="shortcut_manifold_dials">ヘニホルドダイアル</string>
+    <string name="shortcut_cut_list">切断リスト出力</string>
+
+    <string name="widget_description">ポート番号、目標GPM、バルブ回転数を示すアクティブなヘニホルドバランス表。</string>
+    <string name="widget_title">ヘニホルドバランス</string>
+    <string name="widget_empty">HydroLoopを開いてゾーンを追加</string>
+    <string name="widget_port_col">ポート</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">回転数</string>
+    <string name="widget_summary_line">%1$d ポート · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">無料</string>
+    <string name="tier_badge_pro">プロ</string>
+    <string name="tier_badge_preview">プロプレビュー</string>
+
+    <string name="mode_serpentine_grid">サーペンタイングリッド</string>
+    <string name="mode_manifold_dials">ヘニホルドダイアル</string>
+
+    <string name="spacing_6_in">6インチ間隔</string>
+    <string name="spacing_9_in">9インチ間隔</string>
+    <string name="spacing_12_in">12インチ間隔</string>
+
+    <string name="metric_total_pex">総PEX長</string>
+    <string name="metric_loops">ループ数</string>
+    <string name="metric_flow">流量</string>
+    <string name="metric_head_loss">水頭損失</string>
+    <string name="metric_coils">コイル (300フィート)</string>
+    <string name="metric_btu">熱出力</string>
+    <string name="unit_ft_value">%1$.0f フィート</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f フィート</string>
+    <string name="unit_turns_value">%1$.2f 回転</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">ループ %1$d · %2$.0f フィート</string>
+    <string name="canvas_max_cap_warning">%1$dフィートの上限を超えています。分割を追加するかリーダーを短くしてください</string>
+    <string name="canvas_no_zone_title">放射暖房ゾーンがまだありません</string>
+    <string name="canvas_no_zone_subtitle">最初のスラブまたはジョイストゾーンを追加して、サーペンタインPEX回路とヘニホルド回転数を生成します。</string>
+
+    <string name="deck_zones_heading">ヘニホルドゾーン (%1$d)</string>
+    <string name="action_add_zone">ゾーン追加</string>
+    <string name="action_cut_list">切断リスト</string>
+    <string name="action_projects">プロジェクト</string>
+    <string name="action_ai_advisor">AI写真</string>
+    <string name="action_pro_settings">プロ・同期</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f フィート · %3$d ループ · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">目標 %1$.0f は %3$s の安全な上限 %2$.0f BTU/hr·ft² を超えています</string>
+
+    <string name="sheet_zone_title">ゾーン形状・スラブインスペクター</string>
+    <string name="sheet_zone_new_title">新規放射ゾーン</string>
+    <string name="field_zone_name">ゾーン名</string>
+    <string name="field_length_ft">長さ (フィート)</string>
+    <string name="field_width_ft">幅 (フィート)</string>
+    <string name="field_leader_ft">ヘニホルドリーダー管長 (フィート)</string>
+    <string name="field_target_btu">目標熱負荷 (BTU/hr·ft²)</string>
+    <string name="field_delta_t">設計 ΔT (°F)</string>
+    <string name="field_max_loop_ft">最大ループ長上限 (フィート)</string>
+    <string name="label_floor_construction">スラブ・下地床構造</string>
+    <string name="label_floor_covering">仕上床材 (R値)</string>
+    <string name="label_pex_size">酸素バリアPEXサイズ</string>
+    <string name="label_tubing_spacing">チューブ間隔</string>
+    <string name="action_save_zone">ゾーン保存</string>
+    <string name="action_delete_zone">ゾーン削除</string>
+    <string name="confirm_delete_title">%1$s を削除しますか？</string>
+    <string name="confirm_delete_body">アクティブプロジェクトからゾーンとヘニホルドポートが削除されます。</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_confirm_delete">削除</string>
+
+    <string name="construction_slab">土間コンクリートスラブ (R-0.8)</string>
+    <string name="construction_thin_pour">薄層ギプコンクリート (R-1.2)</string>
+    <string name="construction_staple_up">床根太留め (R-2.1)</string>
+
+    <string name="covering_tile">セラミック・磁器タイル (R-0.2)</string>
+    <string name="covering_lvp">高級ビニールプランク (R-0.5)</string>
+    <string name="covering_engineered_wood">突板フローリング (R-0.8)</string>
+    <string name="covering_hardwood">無垢フローリング (R-1.1)</string>
+    <string name="covering_carpet">カーペット＆パッド (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2インチ PEX-A (内径0.475インチ)</string>
+    <string name="pex_five_eighths">5/8インチ PEX-A (内径0.574インチ)</string>
+
+    <string name="glycol_water" formatted="false">100% 水 (グリコール0%)</string>
+    <string name="glycol_pg30" formatted="false">プロピレングリコール 30%</string>
+    <string name="glycol_pg40" formatted="false">プロピレングリコール 40%</string>
+    <string name="glycol_eg30" formatted="false">エチレングリコール 30%</string>
+
+    <string name="sheet_cutlist_title">ヘニホルド切断リスト・バランス表</string>
+    <string name="cutlist_coil_summary">PEX発注: %1$d× 300フィートコイル (または %2$d× 1000フィートスプール)</string>
+    <string name="action_share_text">切断リストを共有</string>
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="action_export_pdf">ブランド付きPDF出力 (プロ)</string>
+    <string name="export_success_csv">共有用CSV切断リストの準備ができました</string>
+    <string name="export_success_pdf">ブランド付きPDFバランス仕様書の準備ができました</string>
+    <string name="export_error_generic">エクスポートファイルを生成できませんでした。もう一度お試しください。</string>
+
+    <string name="sheet_projects_title">建物ジョブ・グリコールマトリックス</string>
+    <string name="label_active_glycol">流体・グリコール混合比</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" 間隔コストマトリックス</string>
+    <string name="action_new_project">新規建物プロジェクト</string>
+    <string name="field_project_name">建物・プロジェクト名</string>
+    <string name="action_create_project">プロジェクト作成</string>
+    <string name="action_import_json">バックアップJSONインポート</string>
+    <string name="action_export_json">バックアップJSONエクスポート</string>
+    <string name="pro_lock_multi_project">無料版には1つのアクティブプロジェクトが含まれます。無制限の複数建物ジョブ、グリコールプリセット、間隔マトリックスを利用するにはプロにアップグレードしてください。</string>
+    <string name="import_success">プロジェクトバックアップをインポートしました</string>
+    <string name="import_error">無効または大きすぎるプロジェクトバックアップファイルです</string>
+
+    <string name="sheet_ai_title">AI写真・バランスアドバイザー</string>
+    <string name="sheet_ai_subtitle">ヘニホルドやフロアプランのスケッチの写真を選択して、ゾーン、床材R値、ΔT目標を推定します。</string>
+    <string name="action_pick_photo">ヘニホルド・スケッチ写真を選択</string>
+    <string name="action_analyze_sample">サンプル水理監査を実行</string>
+    <string name="ai_analyzing">Geminiでヘニホルドとフロアプランを分析中…</string>
+    <string name="ai_preview_badge">オフラインプレビューモード</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash ライブ</string>
+    <string name="action_apply_ai_zones">推奨ゾーンを適用</string>
+    <string name="ai_applied_toast">AI推奨のゾーンパラメータを適用しました</string>
+
+    <string name="sheet_pro_title">HydroLoop プロ・クラウド同期</string>
+    <string name="pro_benefits_summary">無制限の複数建物ジョブ、グリコールプリセット、間隔コストマトリックス、ブランド付きPDFスケジュール、AI写真アナライザー、暗号化クラウドバックアップのロックを解除します。</string>
+    <string name="plan_monthly_title">月額プロ</string>
+    <string name="plan_yearly_title">年間プロ · 最得</string>
+    <string name="plan_lifetime_title">ライフタイムプロ</string>
+    <string name="action_subscribe">続ける</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="pro_active_banner">HydroLoop プロ有効 — すべてのエンジニアリングツールが解放されています。</string>
+
+    <string name="section_cloud_sync">オプションのマルチデバイスクラウド同期</string>
+    <string name="sync_signed_out_note" formatted="false">ログイン不要で100%オフライン動作します。プライベートテナントヴォールトにプロジェクトをバックアップするにはオプションでサインインしてください。</string>
+    <string name="action_sign_in_google">Googleでサインイン</string>
+    <string name="action_sync_now">今すぐプロジェクトを同期</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="sync_status_signed_in">%1$s としてサインイン中</string>
+
+    <string name="section_preferences">エンジニアリング・表示設定</string>
+    <string name="pref_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="pref_pro_preview">デバッグ・プロプレビューモードテスト</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+    <string name="action_close">閉じる</string>
+
+    <string name="validation_positive_number">0より大きい値を入力してください</string>
+    <string name="default_project_name">北欧レジデンススラブ</string>
+    <string name="default_zone_1">リビング・キッチンスラブ</string>
+    <string name="default_zone_2">主浴室・玄関</string>
+    <string name="error_generic_retry">再試行</string>
+</resources>

@@ -1,0 +1,18 @@
+HydroLoop is an offline-first radiant floor heating calculator, PEX tubing loop splitter, and hydronic manifold balancing deck engineered for HVAC technicians, plumbers, and mechanical estimators.
+
+KEY FEATURES
+• Interactive Serpentine PEX Canvas: Toggle 6", 9", and 12" tube spacing live and watch circuits automatically color-split under the 250–300 ft loop limit for 1/2" and 5/8" O2-barrier PEX.
+• Slab & Subfloor Heat Engine: Calculate BTU/hr·ft² capacity across slab-on-grade, thin-pour gypcrete, and joist staple-up assemblies with tile, LVP, hardwood, and carpet R-values.
+• Glycol GPM & Hazen-Williams Head Loss: Exact flow-rate derating (GPM = BTU / (500 × ΔT × glycolFactor)) and critical-circuit head loss in feet of head.
+• Manifold Flow-Meter Dials & Home Widget: View quarter-turn balancing valve targets (Port # → Target GPM → Valve Turns) on screen or via the Glance home widget in the boiler room.
+• Cut-List & Schedule Export: Share plain-text manifold schedules, formula-safe CSV sheets, and 300 ft / 1000 ft PEX coil order counts completely offline.
+
+HYDROLOOP PRO
+• Multi-building project library with 6"/9"/12" spacing cost comparison matrix
+• Propylene & ethylene glycol mix presets (0%, 30%, 40%)
+• Branded PDF manifold balancing & pump head spec sheet export
+• AI Photo-to-Balance Advisor (Gemini 2.5 Flash): Pick a manifold or floorplan photo to extract zones and ΔT targets
+• Optional Google sign-in for private encrypted cloud backup
+
+PRIVACY FIRST
+Core calculators work 100% offline with zero ads, zero tracking SDKs, and zero sensitive runtime permissions.

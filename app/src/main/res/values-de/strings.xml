@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">Flächenheizungs-Schleifenteiler &amp; Verteiler-Abgleicher</string>
+
+    <string name="shortcut_loop_canvas">Schleifen-Canvas</string>
+    <string name="shortcut_manifold_dials">Verteiler-Regler</string>
+    <string name="shortcut_cut_list">Zuschnittsliste</string>
+
+    <string name="widget_description">Aktive Verteiler-Abgleichstabelle mit Port-Nr., Ziel-GPM und Ventileinstellungen.</string>
+    <string name="widget_title">Verteiler-Abgleich</string>
+    <string name="widget_empty">HydroLoop öffnen, um eine Zone hinzuzufügen</string>
+    <string name="widget_port_col">Port</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">Umdr.</string>
+    <string name="widget_summary_line">%1$d Ports · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">KOSTENLOS</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_preview">PRO-VORSCHAU</string>
+
+    <string name="mode_serpentine_grid">Schlangenmuster</string>
+    <string name="mode_manifold_dials">Verteiler-Regler</string>
+
+    <string name="spacing_6_in">15 cm (6\")</string>
+    <string name="spacing_9_in">23 cm (9\")</string>
+    <string name="spacing_12_in">30 cm (12\")</string>
+
+    <string name="metric_total_pex">PEX Gesamt</string>
+    <string name="metric_loops">Schleifen</string>
+    <string name="metric_flow">Durchfluss</string>
+    <string name="metric_head_loss">Druckverlust</string>
+    <string name="metric_coils">Rollen (91 m)</string>
+    <string name="metric_btu">Leistung</string>
+    <string name="unit_ft_value">%1$.0f ft</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f ft</string>
+    <string name="unit_turns_value">%1$.2f U</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">Schleife %1$d · %2$.0f ft</string>
+    <string name="canvas_max_cap_warning">Überschreitet %1$d ft Limit — Teilung hinzufügen oder Zuleitung verkürzen</string>
+    <string name="canvas_no_zone_title">Noch keine Heizungszonen</string>
+    <string name="canvas_no_zone_subtitle">Fügen Sie Ihre erste Boden- oder Balkenzone hinzu, um PEX-Schlangenkreise und Verteiler-Umdrehungen zu generieren.</string>
+
+    <string name="deck_zones_heading">Verteilerzonen (%1$d)</string>
+    <string name="action_add_zone">Zone hinzufügen</string>
+    <string name="action_cut_list">Zuschnittsliste</string>
+    <string name="action_projects">Projekte</string>
+    <string name="action_ai_advisor">KI-Foto</string>
+    <string name="action_pro_settings">Pro &amp; Sync</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f ft · %3$d Schleifen · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">Ziel %1$.0f überschreitet sichere %2$.0f BTU/hr·ft² für %3$s</string>
+
+    <string name="sheet_zone_title">Zonengeometrie &amp; Bodenplatten-Inspektor</string>
+    <string name="sheet_zone_new_title">Neue Heizungszone</string>
+    <string name="field_zone_name">Zonenname</string>
+    <string name="field_length_ft">Länge (ft)</string>
+    <string name="field_width_ft">Breite (ft)</string>
+    <string name="field_leader_ft">Verteilerzuleitung (ft)</string>
+    <string name="field_target_btu">Wärmebedarf (BTU/hr·ft²)</string>
+    <string name="field_delta_t">Auslegungs-ΔT (°F)</string>
+    <string name="field_max_loop_ft">Max. Schleifenlänge (ft)</string>
+    <string name="label_floor_construction">Bodenplatten- / Unterbodenkonstruktion</string>
+    <string name="label_floor_covering">Bodenbelag (R-Wert)</string>
+    <string name="label_pex_size">O2-Sperr-PEX-Größe</string>
+    <string name="label_tubing_spacing">Rohrabstand</string>
+    <string name="action_save_zone">Zone speichern</string>
+    <string name="action_delete_zone">Zone löschen</string>
+    <string name="confirm_delete_title">%1$s löschen?</string>
+    <string name="confirm_delete_body">Dadurch werden die Zone und ihre Verteileranschlüsse aus dem aktiven Projekt entfernt.</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_confirm_delete">Löschen</string>
+
+    <string name="construction_slab">Betonplatte auf Erdreich (R-0.8)</string>
+    <string name="construction_thin_pour">Dünnschicht-Anhydritestrich (R-1.2)</string>
+    <string name="construction_staple_up">Balkenkonstruktion (R-2.1)</string>
+
+    <string name="covering_tile">Keramik- / Porzellanfliesen (R-0.2)</string>
+    <string name="covering_lvp">Design-Vinylboden / LVP (R-0.5)</string>
+    <string name="covering_engineered_wood">Mehrschichtparkett (R-0.8)</string>
+    <string name="covering_hardwood">Massivholzparkett (R-1.1)</string>
+    <string name="covering_carpet">Teppichboden &amp; Unterlage (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (0.475\" ID)</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (0.574\" ID)</string>
+
+    <string name="glycol_water" formatted="false">100% Wasser (0% Glykol)</string>
+    <string name="glycol_pg30" formatted="false">30% Propylenglykol</string>
+    <string name="glycol_pg40" formatted="false">40% Propylenglykol</string>
+    <string name="glycol_eg30" formatted="false">30% Ethylenglykol</string>
+
+    <string name="sheet_cutlist_title">Verteiler-Zuschnittsliste &amp; Abgleichstabelle</string>
+    <string name="cutlist_coil_summary">PEX-Bestellung: %1$d× 300 ft Rollen (oder %2$d× 1000 ft Spulen)</string>
+    <string name="action_share_text">Zuschnittsliste teilen</string>
+    <string name="action_export_csv">CSV exportieren</string>
+    <string name="action_export_pdf">Branded PDF exportieren (Pro)</string>
+    <string name="export_success_csv">CSV-Zuschnittsliste bereit zum Teilen</string>
+    <string name="export_success_pdf">Branded PDF-Abgleichspezifikation bereit</string>
+    <string name="export_error_generic">Exportdatei konnte nicht erstellt werden. Erneut versuchen.</string>
+
+    <string name="sheet_projects_title">Bauprojekte &amp; Glykolmatrix</string>
+    <string name="label_active_glycol">Fluid- &amp; Glykolmischung</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" Abstands-Kostenmatrix</string>
+    <string name="action_new_project">Neues Bauprojekt</string>
+    <string name="field_project_name">Gebäude- / Projektname</string>
+    <string name="action_create_project">Projekt erstellen</string>
+    <string name="action_import_json">Backup-JSON importieren</string>
+    <string name="action_export_json">Backup-JSON exportieren</string>
+    <string name="pro_lock_multi_project">Kostenlos enthält 1 aktives Projekt. Upgrade auf Pro für unbegrenzte Gebäude, Glykol-Voreinstellungen und Abstandsmatrix.</string>
+    <string name="import_success">Projekt-Backup importiert</string>
+    <string name="import_error">Ungültige oder zu große Projekt-Backup-Datei</string>
+
+    <string name="sheet_ai_title">KI-Foto-Abgleichberater</string>
+    <string name="sheet_ai_subtitle">Wählen Sie ein Foto eines Verteilers oder Grundriss-Skizze, um Zonen, Boden-R-Werte und ΔT-Ziele zu schätzen.</string>
+    <string name="action_pick_photo">Verteiler- / Skizzenfoto auswählen</string>
+    <string name="action_analyze_sample">Hydraulische Beispielprüfung ausführen</string>
+    <string name="ai_analyzing">Analysiere Verteiler &amp; Grundriss mit Gemini…</string>
+    <string name="ai_preview_badge">Offline-Vorschaumodus</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="action_apply_ai_zones">Vorgeschlagene Zonen übernehmen</string>
+    <string name="ai_applied_toast">KI-empfohlene Zonenparameter übernommen</string>
+
+    <string name="sheet_pro_title">HydroLoop Pro &amp; Cloud-Sync</string>
+    <string name="pro_benefits_summary">Schalten Sie unbegrenzte Gebäude, Glykol-Voreinstellungen, Abstands-Kostenmatrix, gebrandete PDF-Tabellen, KI-Fotoanalysator und verschlüsseltes Cloud-Backup frei.</string>
+    <string name="plan_monthly_title">Monatlich Pro</string>
+    <string name="plan_yearly_title">Jährlich Pro · Bestes Angebot</string>
+    <string name="plan_lifetime_title">Lebenslang Pro</string>
+    <string name="action_subscribe">Weiter</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_active_banner">HydroLoop Pro aktiv — Alle Engineering-Tools freigeschaltet.</string>
+
+    <string name="section_cloud_sync">Optionale Multi-Device Cloud-Synchronisierung</string>
+    <string name="sync_signed_out_note" formatted="false">Funktioniert 100% offline ohne Login. Optional anmelden, um Projekte in Ihrem privaten Tenant-Tresor zu sichern.</string>
+    <string name="action_sign_in_google">Mit Google anmelden</string>
+    <string name="action_sync_now">Projekte jetzt synchronisieren</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="sync_status_signed_in">Angemeldet als %1$s</string>
+
+    <string name="section_preferences">Engineering- &amp; Anzeigeeinstellungen</string>
+    <string name="pref_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="pref_pro_preview">Debug / Test Pro-Vorschaumodus</string>
+    <string name="action_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="action_close">Schließen</string>
+
+    <string name="validation_positive_number">Geben Sie einen Wert größer als 0 ein</string>
+    <string name="default_project_name">Nordic Residence Bodenplatte</string>
+    <string name="default_zone_1">Wohnen &amp; Küche Platte</string>
+    <string name="default_zone_2">Hauptbad &amp; Flur</string>
+    <string name="error_generic_retry">Wiederholen</string>
+</resources>

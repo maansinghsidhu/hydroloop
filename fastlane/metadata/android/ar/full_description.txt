@@ -1,0 +1,14 @@
+HydroLoop: Radiant Floor Splitter
+Radiant floor PEX loop splitter, GPM hydronic flow calculator and manifold balancing deck.
+HydroLoop (`com.northfield.hydroloop`) is an offline-first commercial Android engineering tool built for hydronic HVAC technicians, radiant-floor installers, and mechanical estimators.
+
+KEY FEATURES
+• Interactive Serpentine PEX Tubing Canvas: Toggle 6", 9", and 12" spacing controls with automatic color-split circuits capped at 250–300 ft for 1/2" and 5/8" O2-barrier PEX.
+• Hydronic Slab & Glycol Engine: Computes floor-slab BTU/hr·ft² capacity across slab-on-grade, thin-pour, and joist staple-up constructions, flooring covering R-values, required GPM, Hazen-Williams loop head loss, and manifold balancing valve turns.
+• Manifold Flow-Meter Balancing Dials: Visual port-by-port balancing dial deck with quarter-turn calibration targets.
+• Glance Home Widget: Live boiler-room balancing table directly on the Android home screen.
+• Instant Cut-List Export: Offline CSV, plain-text manifold cut-list sharing, and Pro branded PDF pump & loop schedule export.
+• HydroLoop Pro: Multi-building job library, glycol mix presets, spacing cost comparison matrix, Firebase AI Logic manifold/floorplan photo analyzer, and optional cloud backup.
+
+PRIVACY FIRST
+Core calculators work 100% offline with zero ads, zero tracking SDKs, and zero sensitive runtime permissions.

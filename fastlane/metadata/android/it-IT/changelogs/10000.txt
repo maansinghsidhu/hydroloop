@@ -1,0 +1,1 @@
+Primo rilascio HydroLoop 1.0.0: ripartitore circuiti PEX a serpentina interattivo (passo 6"/9"/12"), divisione automatica circuiti 300 ft, motore GPM glicole e perdite di carico Hazen-Williams, manopole bilanciamento collettore, widget Glance, esportazione lista di taglio CSV/testo/PDF e consulente IA foto-bilanciamento opzionale.

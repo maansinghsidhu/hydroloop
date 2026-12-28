@@ -1,0 +1,18 @@
+HydroLoop ist ein Offline-first Flächenheizungsrechner, PEX-Rohrschleifenteiler und hydraulischer Verteiler-Abgleich für HLK-Techniker, Installateure und Planer.
+
+HAUPTMERKMALE
+• Interaktiver Schlangen-PEX-Canvas: Schalten Sie 6", 9" und 12" RohrAbstände live um und beobachten Sie, wie Kreise unter dem 250–300 ft Schleifenlimit für 1/2" und 5/8" O2-Sperr-PEX automatisch farblich aufgeteilt werden.
+• Boden- &amp; Estrich-Wärmemotor: Berechnen Sie die BTU/hr·ft²-Kapazität über Betonplatten, Dünnschichtestrich und Balkenkonstruktionen mit Fliesen-, LVP-, Parkett- und Teppich-R-Werten.
+• Glykol-GPM &amp; Hazen-Williams-Druckverlust: Exakte Durchflussreduzierung (GPM = BTU / (500 × ΔT × glykolFaktor)) und kritischer Schleifendruckverlust in Fuß Wassersäule.
+• Verteiler-Durchflussmesser &amp; Home-Widget: Zeigen Sie Vierteldrehung-Abgleichziele (Port-Nr. → Ziel-GPM → Ventileumdrehungen) auf dem Bildschirm oder über das Glance Home-Widget an.
+• Zuschnittslisten- &amp; Tabellenexport: Teilen Sie Klartext-Verteilerpläne, formelsichere CSV-Tabellen und 300 ft / 1000 ft PEX-Rollenbestellmengen komplett offline.
+
+HYDROLOOP PRO
+• Mehrgebäude-Projektbibliothek mit 6"/9"/12"-Abstands-Kostenvergleichsmatrix
+• Propylen- &amp; Ethylenglykol-Mischungsvoreinstellungen (0%, 30%, 40%)
+• Export von gebrandeten PDF-Verteilerabgleich- &amp; Pumpenspezifikationen
+• KI-Foto-Abgleichberater (Gemini 2.5 Flash): Wählen Sie ein Verteiler- oder Grundrissfoto aus, um Zonen und ΔT-Ziele zu extrahieren
+• Optionaler Google-Login für privates, verschlüsseltes Cloud-Backup
+
+DATENSCHUTZ ZUERST
+Kern-Rechner arbeiten zu 100% offline ohne Werbung, Tracking-SDKs oder sensible Laufzeitberechtigungen.

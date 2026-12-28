@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroLoop</string>
+    <string name="app_tagline">रेडिएंट फ्लोर लूप स्प्लिटर और मैनिफोल्ड बैलेंसर</string>
+
+    <string name="shortcut_loop_canvas">लूप कैनवास</string>
+    <string name="shortcut_manifold_dials">मैनिफोल्ड डायल</string>
+    <string name="shortcut_cut_list">कट-लिस्ट निर्यात</string>
+
+    <string name="widget_description">सक्रिय मैनिफोल्ड संतुलन तालिका जो पोर्ट #, लक्ष्य GPM, और वाल्व टर्न दिखाती है।</string>
+    <string name="widget_title">मैनिफोल्ड संतुलन</string>
+    <string name="widget_empty">ज़ोन जोड़ने के लिए HydroLoop खोलें</string>
+    <string name="widget_port_col">पोर्ट</string>
+    <string name="widget_gpm_col">GPM</string>
+    <string name="widget_turns_col">टर्न</string>
+    <string name="widget_summary_line">%1$d पोर्ट्स · %2$.1f GPM · %3$,d BTU/h</string>
+
+    <string name="tier_badge_free">फ्री</string>
+    <string name="tier_badge_pro">प्रो</string>
+    <string name="tier_badge_preview">प्रो पूर्वावलोकन</string>
+
+    <string name="mode_serpentine_grid">सर्पेंटाइन ग्रिड</string>
+    <string name="mode_manifold_dials">मैनिफोल्ड डायल</string>
+
+    <string name="spacing_6_in">6\" OC</string>
+    <string name="spacing_9_in">9\" OC</string>
+    <string name="spacing_12_in">12\" OC</string>
+
+    <string name="metric_total_pex">कुल PEX</string>
+    <string name="metric_loops">लूप्स</string>
+    <string name="metric_flow">प्रवाह (Flow)</string>
+    <string name="metric_head_loss">हेड लॉस</string>
+    <string name="metric_coils">कॉइल्स (300 फीट)</string>
+    <string name="metric_btu">आउटपुट</string>
+    <string name="unit_ft_value">%1$.0f फीट</string>
+    <string name="unit_gpm_value">%1$.2f GPM</string>
+    <string name="unit_head_value">%1$.1f फीट</string>
+    <string name="unit_turns_value">%1$.2f T</string>
+    <string name="unit_btu_value">%1$,.0f BTU/h</string>
+
+    <string name="canvas_loop_legend">लूप %1$d · %2$.0f फीट</string>
+    <string name="canvas_max_cap_warning">%1$d फीट सीमा से अधिक — स्प्लिट जोड़ें या लीडर कम करें</string>
+    <string name="canvas_no_zone_title">अभी तक कोई रेडिएंट ज़ोन नहीं</string>
+    <string name="canvas_no_zone_subtitle">सर्पेंटाइन PEX सर्किट और मैनिफोल्ड टर्न उत्पन्न करने के लिए अपना पहला स्लैब या जोइस्ट ज़ोन जोड़ें।</string>
+
+    <string name="deck_zones_heading">मैनिफोल्ड ज़ोन (%1$d)</string>
+    <string name="action_add_zone">ज़ोन जोड़ें</string>
+    <string name="action_cut_list">कट-लिस्ट</string>
+    <string name="action_projects">प्रोजेक्ट्स</string>
+    <string name="action_ai_advisor">AI फोटो</string>
+    <string name="action_pro_settings">प्रो और सिंक</string>
+
+    <string name="zone_card_summary">%1$.0f×%2$.0f फीट · %3$d लूप्स · %4$.2f GPM</string>
+    <string name="zone_max_flux_warning">लक्ष्य %1$.0f, %3$s के लिए सुरक्षित %2$.0f BTU/hr·ft² से अधिक है</string>
+
+    <string name="sheet_zone_title">ज़ोन ज्यामिति और स्लैब इंस्पेक्टर</string>
+    <string name="sheet_zone_new_title">नया रेडिएंट ज़ोन</string>
+    <string name="field_zone_name">ज़ोन का नाम</string>
+    <string name="field_length_ft">लंबाई (फीट)</string>
+    <string name="field_width_ft">चौड़ाई (फीट)</string>
+    <string name="field_leader_ft">मैनिफोल्ड लीडर रन (फीट)</string>
+    <string name="field_target_btu">लक्ष्य लोड (BTU/hr·ft²)</string>
+    <string name="field_delta_t">डिज़ाइन ΔT (°F)</string>
+    <string name="field_max_loop_ft">अधिकतम लूप लंबाई सीमा (फीट)</string>
+    <string name="label_floor_construction">स्लैब / सबफ्लोर निर्माण</string>
+    <string name="label_floor_covering">फिनिश फ्लोरिंग (R-मूल्य)</string>
+    <string name="label_pex_size">O2-बैरियर PEX आकार</string>
+    <string name="label_tubing_spacing">ट्यूब की दूरी</string>
+    <string name="action_save_zone">ज़ोन सहेजें</string>
+    <string name="action_delete_zone">ज़ोन हटाएं</string>
+    <string name="confirm_delete_title">%1$s हटाएं?</string>
+    <string name="confirm_delete_body">यह सक्रिय प्रोजेक्ट से ज़ोन और उसके मैनिफोल्ड पोर्ट को हटा देता है।</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm_delete">हटाएं</string>
+
+    <string name="construction_slab">स्लैब-ऑन-ग्रेड (R-0.8)</string>
+    <string name="construction_thin_pour">थिन-पोर जिपक्रेट (R-1.2)</string>
+    <string name="construction_staple_up">जोइस्ट स्टेबल-अप (R-2.1)</string>
+
+    <string name="covering_tile">सेरेमिक / पोर्सिलेन टाइल (R-0.2)</string>
+    <string name="covering_lvp">लक्ज़री विनाइल प्लैंक (R-0.5)</string>
+    <string name="covering_engineered_wood">इंजीनियरड वुड (R-0.8)</string>
+    <string name="covering_hardwood">सॉलिड हार्डवुड (R-1.1)</string>
+    <string name="covering_carpet">कार्पेट और पैड (R-2.0)</string>
+
+    <string name="pex_half_inch">1/2\" PEX-A (0.475\" ID)</string>
+    <string name="pex_five_eighths">5/8\" PEX-A (0.574\" ID)</string>
+
+    <string name="glycol_water" formatted="false">100% पानी (0% ग्लाइकोल)</string>
+    <string name="glycol_pg30" formatted="false">30% प्रोपलीन ग्लाइकोल</string>
+    <string name="glycol_pg40" formatted="false">40% प्रोपलीन ग्लाइकोल</string>
+    <string name="glycol_eg30" formatted="false">30% एथिलीन ग्लाइकोल</string>
+
+    <string name="sheet_cutlist_title">मैनिफोल्ड कट-लिस्ट और संतुलन तालिका</string>
+    <string name="cutlist_coil_summary">PEX ऑर्डर: %1$d× 300 फीट कॉइल्स (या %2$d× 1000 फीट स्पूल्स)</string>
+    <string name="action_share_text">कट-लिस्ट साझा करें</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
+    <string name="action_export_pdf">ब्रांडेड PDF निर्यात करें (प्रो)</string>
+    <string name="export_success_csv">साझा करने के लिए CSV कट-लिस्ट तैयार है</string>
+    <string name="export_success_pdf">ब्रांडेड PDF संतुलन विनिर्देश तैयार है</string>
+    <string name="export_error_generic">निर्यात फ़ाइल बनाने में असमर्थ। पुनः प्रयास करें।</string>
+
+    <string name="sheet_projects_title">बिल्डिंग जॉब्स और ग्लाइकोल मैट्रिक्स</string>
+    <string name="label_active_glycol">तरल और ग्लाइकोल मिश्रण</string>
+    <string name="label_spacing_matrix">6\" / 9\" / 12\" रिक्ति लागत मैट्रिक्स</string>
+    <string name="action_new_project">नया बिल्डिंग प्रोजेक्ट</string>
+    <string name="field_project_name">बिल्डिंग / प्रोजेक्ट का नाम</string>
+    <string name="action_create_project">प्रोजेक्ट बनाएं</string>
+    <string name="action_import_json">बैकअप JSON आयात करें</string>
+    <string name="action_export_json">बैकअप JSON निर्यात करें</string>
+    <string name="pro_lock_multi_project">फ्री में 1 सक्रिय प्रोजेक्ट शामिल है। असीमित मल्टी-बिल्डिंग जॉब्स, ग्लाइकोल प्रीसेट और रिक्ति मैट्रिक्स के लिए प्रो में अपग्रेड करें।</string>
+    <string name="import_success">प्रोजेक्ट बैकअप आयात किया गया</string>
+    <string name="import_error">अमान्य या अत्यधिक बड़ा प्रोजेक्ट बैकअप फ़ाइल</string>
+
+    <string name="sheet_ai_title">AI फोटो-टू-बैलेंस एडवाइजर</string>
+    <string name="sheet_ai_subtitle">ज़ोन, फ़्लोरिंग R-मूल्य, और ΔT लक्ष्यों का अनुमान लगाने के लिए मैनिफोल्ड या फ़्लोरप्लान स्केच की फ़ोटो चुनें।</string>
+    <string name="action_pick_photo">मैनिफोल्ड / स्केच फोटो चुनें</string>
+    <string name="action_analyze_sample">नमूना हाइड्रोलिक ऑडिट चलाएं</string>
+    <string name="ai_analyzing">Gemini के साथ मैनिफोल्ड और फ़्लोरप्लान का विश्लेषण किया जा रहा है…</string>
+    <string name="ai_preview_badge">ऑफ़लाइन पूर्वावलोकन मोड</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash लाइव</string>
+    <string name="action_apply_ai_zones">सुझाए गए ज़ोन लागू करें</string>
+    <string name="ai_applied_toast">AI-अनुशंसित ज़ोन पैरामीटर लागू किए गए</string>
+
+    <string name="sheet_pro_title">HydroLoop प्रो और क्लाउड सिंक</string>
+    <string name="pro_benefits_summary">असीमित मल्टी-बिल्डिंग जॉब्स, ग्लाइकोल प्रीसेट, रिक्ति लागत मैट्रिक्स, ब्रांडेड PDF शेड्यूल, AI फोटो विश्लेषक, और एन्क्रिप्टेड क्लाउड बैकअप अनलॉक करें।</string>
+    <string name="plan_monthly_title">मासिक प्रो</string>
+    <string name="plan_yearly_title">वार्षिक प्रो · सर्वोत्तम मूल्य</string>
+    <string name="plan_lifetime_title">लाइफटाइम प्रो</string>
+    <string name="action_subscribe">जारी रखें</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_active_banner">HydroLoop प्रो सक्रिय — सभी इंजीनियरिंग टूल अनलॉक किए गए।</string>
+
+    <string name="section_cloud_sync">वैकल्पिक मल्टी-डिवाइस क्लाउड सिंक</string>
+    <string name="sync_signed_out_note" formatted="false">शून्य लॉगिन के साथ 100% ऑफ़लाइन काम करता है। अपने निजी टेनेंट वॉल्ट में प्रोजेक्ट बैकअप लेने के लिए वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="action_sign_in_google">Google से साइन इन करें</string>
+    <string name="action_sync_now">प्रोजेक्ट्स अभी सिंक करें</string>
+    <string name="action_sign_out">साइन आउट करें</string>
+    <string name="sync_status_signed_in">%1$s के रूप में साइन इन हैं</string>
+
+    <string name="section_preferences">इंजीनियरिंग और प्रदर्शन सेटिंग्स</string>
+    <string name="pref_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="pref_pro_preview">डिबग / टेस्ट प्रो पूर्वावलोकन मोड</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+    <string name="action_close">बंद करें</string>
+
+    <string name="validation_positive_number">0 से अधिक मान दर्ज करें</string>
+    <string name="default_project_name">नॉर्डिक रेजिडेंस स्लैब</string>
+    <string name="default_zone_1">लिविंग और किचन स्लैब</string>
+    <string name="default_zone_2">प्राइमरी बाथ और एंट्री</string>
+    <string name="error_generic_retry">पुनः प्रयास करें</string>
+</resources>
