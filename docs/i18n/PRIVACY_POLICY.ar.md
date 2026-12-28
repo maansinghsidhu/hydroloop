@@ -1,7 +1,7 @@
 # سياسة الخصوصية — HydroLoop (`com.northfield.hydroloop`)
 
 **تاريخ النفاذ:** 28 ديسمبر 2026  
-**المطور:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**المطور:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. بنية تعمل بدون اتصال أولاً
 يعمل تطبيق HydroLoop بنسبة 100% بدون اتصال بالإنترنت افتراضياً. يتم تخزين جميع حسابات الأرضيات المشعة، وتخطيطات حلقات PEX، ومناطق الموزع، وجداول الموازنة محلياً على جهازك باستخدام Android Room و Preferences DataStore. يطلب HydroLoop **صفر أذونات تشغيل حساسة** (بدون موقع، جهات اتصال، ميكروفون، أو وصول واسع للتخزين).
@@ -19,4 +19,4 @@
 يتم معالجة الاشتراكات وعمليات فتح الميزات مدى الحياة بشكل آمن بواسطة Google Play Billing. لا تجمع شركة Northfield Software LTD أو تخزن معلومات بطاقة الائتمان أو الحساب المصرفي.
 
 ## 5. الاتصال
-الأسئلة أو طلبات حذف البيانات: **maanindersinghsidhu@gmail.com**
+الأسئلة أو طلبات حذف البيانات: **support@northfieldsoftware.co.uk**

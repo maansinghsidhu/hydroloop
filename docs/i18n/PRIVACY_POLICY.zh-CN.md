@@ -1,7 +1,7 @@
 # 隐私政策 — HydroLoop (`com.northfield.hydroloop`)
 
 **生效日期：** 2026年12月28日  
-**开发者：** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**开发者：** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. 离线优先架构
 HydroLoop 默认 100% 离线运行。所有地暖计算、PEX 回路布局、分水器分区及平衡排程均通过 Android Room 和 Preferences DataStore 存储在您的设备本地。HydroLoop **不请求任何敏感运行时权限**（无定位、无联系人、无麦克风、无广泛的存储访问权限）。
@@ -19,4 +19,4 @@ HydroLoop 默认 100% 离线运行。所有地暖计算、PEX 回路布局、分
 应用内订阅和永久买断由 Google Play 结算系统安全处理。Northfield Software LTD 不收集或存储任何信用卡或银行账户信息。
 
 ## 5. 联系方式
-如有疑问或数据删除请求，请联系：**maanindersinghsidhu@gmail.com**
+如有疑问或数据删除请求，请联系：**support@northfieldsoftware.co.uk**

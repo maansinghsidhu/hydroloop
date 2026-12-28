@@ -1,7 +1,7 @@
 # Kebijakan Privasi — HydroLoop (`com.northfield.hydroloop`)
 
 **Tanggal Efektif:** 28 Desember 2026  
-**Pengembang:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Pengembang:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Arsitektur Berbasis Offline
 HydroLoop beroperasi 100% offline secara default. Semua perhitungan lantai radiant, tata letak jalur PEX, zona manifold, dan jadwal penyeimbangan disimpan secara lokal di perangkat Anda menggunakan Android Room dan Preferences DataStore. HydroLoop meminta **nol izin runtime sensitif** (tanpa lokasi, kontak, mikrofon, atau akses penyimpanan luas).
@@ -19,4 +19,4 @@ Saat Anda secara eksplisit memilih foto manifold atau denah menggunakan Pemilih 
 Langganan dalam aplikasi dan pembukaan kunci seumur hidup diproses secara aman oleh Google Play Billing. Northfield Software LTD tidak mengumpulkan atau menyimpan informasi kartu kredit atau rekening bank.
 
 ## 5. Kontak
-Pertanyaan atau permintaan penghapusan data: **maanindersinghsidhu@gmail.com**
+Pertanyaan atau permintaan penghapusan data: **support@northfieldsoftware.co.uk**

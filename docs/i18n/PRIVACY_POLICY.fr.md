@@ -1,7 +1,7 @@
 # Politique de confidentialité — HydroLoop (`com.northfield.hydroloop`)
 
 **Date d'entrée en vigueur :** 28 décembre 2026  
-**Développeur :** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Développeur :** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Architecture 100 % hors ligne
 HydroLoop fonctionne par défaut entièrement hors ligne. Tous les calculs de plancher radiant, schémas de boucles PEX, zones de collecteurs et programmes d'équilibrage sont stockés localement sur votre appareil à l'aide d'Android Room et Preferences DataStore. HydroLoop demande **zéro autorisation sensible à l'exécution** (pas de localisation, de contacts, de microphone ni d'accès étendu au stockage).
@@ -19,4 +19,4 @@ Lorsque vous sélectionnez explicitement la photo d'un collecteur ou d'un plan �
 Les abonnements intégrés et les déblocages à vie sont traités en toute sécurité par Google Play Billing. Northfield Software LTD ne collecte ni ne stocke d'informations de carte de crédit ou de compte bancaire.
 
 ## 5. Contact
-Questions ou demandes de suppression de données : **maanindersinghsidhu@gmail.com**
+Questions ou demandes de suppression de données : **support@northfieldsoftware.co.uk**

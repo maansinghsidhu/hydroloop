@@ -1,7 +1,7 @@
 # Gizlilik Politikası — HydroLoop (`com.northfield.hydroloop`)
 
 **Yürürlük Tarihi:** 28 Aralık 2026  
-**Geliştirici:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Geliştirici:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Çevrimdışı Öncelikli Mimari
 HydroLoop varsayılan olarak %100 çevrimdışı çalışır. Tüm yerden ısıtma hesaplamaları, PEX devre düzenleri, kollektör bölgeleri ve dengeleme çizelgeleri, Android Room ve Preferences DataStore kullanılarak cihazınızda yerel olarak depolanır. HydroLoop **sıfır hassas çalışma zamanı izni** ister (konum, kişiler, mikrofon veya geniş depolama erişimi yoktur).
@@ -19,4 +19,4 @@ Yapay zeka bölge çıkarımı için Android Fotoğraf Seçici'yi kullanarak aç
 Uygulama içi abonelikler ve ömür boyu kilit açma işlemleri, Google Play Billing tarafından güvenli bir şekilde işlenir. Northfield Software LTD kredi kartı veya banka hesabı bilgileri toplamaz veya saklamaz.
 
 ## 5. İletişim
-Sorular veya veri silme talepleri için: **maanindersinghsidhu@gmail.com**
+Sorular veya veri silme talepleri için: **support@northfieldsoftware.co.uk**

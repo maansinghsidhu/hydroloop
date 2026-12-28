@@ -1,7 +1,7 @@
 # Privacy Policy — HydroLoop (`com.northfield.hydroloop`)
 
 **Effective Date:** December 28, 2026  
-**Developer:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Developer:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Offline-First Architecture
 HydroLoop operates 100% offline by default. All radiant floor calculations, PEX loop layouts, manifold zones, and balancing schedules are stored locally on your device using Android Room and Preferences DataStore. HydroLoop requests **zero sensitive runtime permissions** (no location, contacts, microphone, or broad storage access).
@@ -19,4 +19,4 @@ When you explicitly choose a manifold or floorplan photo using the Android Photo
 In-app subscriptions and lifetime unlocks are processed securely by Google Play Billing. Northfield Software LTD does not collect or store credit card or bank account information.
 
 ## 5. Contact
-Questions or data deletion requests: **maanindersinghsidhu@gmail.com**
+Questions or data deletion requests: **support@northfieldsoftware.co.uk**

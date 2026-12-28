@@ -278,7 +278,6 @@ class HydroLoopViewModel @JvmOverloads constructor(
 
     fun selectZone(zoneId: String) {
         savedStateHandle["selected_zone_id"] = zoneId
-        selectedZoneIdFlow.value = zoneId
     }
 
     fun openSheet(sheet: InspectorSheet) {
