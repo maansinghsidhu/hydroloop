@@ -141,28 +141,21 @@ private fun ZoneEditorSheetContent(
     onSave: (ZoneInput) -> Unit,
     onDelete: (String) -> Unit,
 ) {
-    val zoneId = rememberSaveable(initialZone?.id) { initialZone?.id ?: "zone_${UUID.randomUUID()}" }
-    var name by rememberSaveable(zoneId) { mutableStateOf(initialZone?.name ?: "") }
-    var lengthText by rememberSaveable(zoneId) { mutableStateOf((initialZone?.lengthFt ?: 20.0).toInt().toString()) }
-    var widthText by rememberSaveable(zoneId) { mutableStateOf((initialZone?.widthFt ?: 14.0).toInt().toString()) }
-    var leaderText by rememberSaveable(zoneId) {
-        mutableStateOf((initialZone?.leaderLengthFt ?: 20.0).toInt().toString())
+    val base = rememberSaveable(initialZone?.id) {
+        initialZone?.id ?: "zone_${UUID.randomUUID()}"
     }
-    var btuText by rememberSaveable(zoneId) {
-        mutableStateOf((initialZone?.targetBtuPerSqFt ?: 24.0).toInt().toString())
-    }
-    var deltaTText by rememberSaveable(zoneId) { mutableStateOf((initialZone?.deltaTF ?: 15.0).toInt().toString()) }
-    var capText by rememberSaveable(zoneId) { mutableStateOf(maxLoopCapFt.toInt().toString()) }
-    var construction by rememberSaveable(zoneId) {
-        mutableStateOf(initialZone?.floorConstruction ?: FloorConstruction.SLAB_ON_GRADE)
-    }
-    var covering by rememberSaveable(zoneId) {
-        mutableStateOf(initialZone?.floorCovering ?: FloorCovering.CERAMIC_TILE)
-    }
-    var spacing by rememberSaveable(zoneId) {
-        mutableStateOf(initialZone?.tubingSpacing ?: TubingSpacing.SPACING_9_IN)
-    }
-    var pexSize by rememberSaveable(zoneId) { mutableStateOf(initialZone?.pexSize ?: PexSize.PEX_HALF_INCH) }
+    val seed = initialZone ?: ZoneInput(id = base, name = "", lengthFt = 20.0, widthFt = 14.0)
+    var name by rememberSaveable(base) { mutableStateOf(seed.name) }
+    var lengthText by rememberSaveable(base) { mutableStateOf(seed.lengthFt.toInt().toString()) }
+    var widthText by rememberSaveable(base) { mutableStateOf(seed.widthFt.toInt().toString()) }
+    var leaderText by rememberSaveable(base) { mutableStateOf(seed.leaderLengthFt.toInt().toString()) }
+    var btuText by rememberSaveable(base) { mutableStateOf(seed.targetBtuPerSqFt.toInt().toString()) }
+    var deltaTText by rememberSaveable(base) { mutableStateOf(seed.deltaTF.toInt().toString()) }
+    var capText by rememberSaveable(base) { mutableStateOf(maxLoopCapFt.toInt().toString()) }
+    var construction by rememberSaveable(base) { mutableStateOf(seed.floorConstruction) }
+    var covering by rememberSaveable(base) { mutableStateOf(seed.floorCovering) }
+    var spacing by rememberSaveable(base) { mutableStateOf(seed.tubingSpacing) }
+    var pexSize by rememberSaveable(base) { mutableStateOf(seed.pexSize) }
     var validationError by rememberSaveable { mutableStateOf(false) }
     var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
 
@@ -219,52 +212,35 @@ private fun ZoneEditorSheetContent(
     )
 
     Spacer(modifier = Modifier.height(16.dp))
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (!isNew && initialZone != null) {
-            OutlinedButton(
-                onClick = { showDeleteConfirm = true },
-                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_zone"),
-            ) {
-                Text(stringResource(R.string.action_delete_zone), color = MaterialTheme.colorScheme.error)
+    ZoneSaveButtonRow(
+        canDelete = !isNew && initialZone != null,
+        onDeleteClick = { showDeleteConfirm = true },
+        onSaveClick = {
+            val len = lengthText.toDoubleOrNull() ?: 0.0
+            val wid = widthText.toDoubleOrNull() ?: 0.0
+            if (len <= 0.0 || wid <= 0.0) {
+                validationError = true
+            } else {
+                validationError = false
+                onUpdateCap((capText.toDoubleOrNull() ?: 300.0).coerceIn(250.0, 300.0))
+                onSave(
+                    ZoneInput(
+                        id = base,
+                        name = name.trim().ifBlank { "Zone ${len.toInt()}×${wid.toInt()}" },
+                        lengthFt = len,
+                        widthFt = wid,
+                        targetBtuPerSqFt = (btuText.toDoubleOrNull() ?: 24.0).coerceIn(5.0, 60.0),
+                        floorConstruction = construction,
+                        floorCovering = covering,
+                        tubingSpacing = spacing,
+                        pexSize = pexSize,
+                        deltaTF = (deltaTText.toDoubleOrNull() ?: 15.0).coerceIn(5.0, 40.0),
+                        leaderLengthFt = (leaderText.toDoubleOrNull() ?: 20.0).coerceIn(0.0, 150.0),
+                    ),
+                )
             }
-        }
-        Button(
-            onClick = {
-                val len = lengthText.toDoubleOrNull() ?: 0.0
-                val wid = widthText.toDoubleOrNull() ?: 0.0
-                val isValid = len > 0.0 && wid > 0.0
-                if (!isValid) {
-                    validationError = true
-                } else {
-                    validationError = false
-                    val leader = leaderText.toDoubleOrNull() ?: 20.0
-                    val btu = btuText.toDoubleOrNull() ?: 24.0
-                    val dt = deltaTText.toDoubleOrNull() ?: 15.0
-                    val cap = capText.toDoubleOrNull() ?: 300.0
-                    onUpdateCap(cap.coerceIn(250.0, 300.0))
-                    val safeName = name.trim().ifBlank { "Zone ${len.toInt()}×${wid.toInt()}" }
-                    onSave(
-                        ZoneInput(
-                            id = zoneId,
-                            name = safeName,
-                            lengthFt = len,
-                            widthFt = wid,
-                            targetBtuPerSqFt = btu.coerceIn(5.0, 60.0),
-                            floorConstruction = construction,
-                            floorCovering = covering,
-                            tubingSpacing = spacing,
-                            pexSize = pexSize,
-                            deltaTF = dt.coerceIn(5.0, 40.0),
-                            leaderLengthFt = leader.coerceIn(0.0, 150.0),
-                        ),
-                    )
-                }
-            },
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_save_zone"),
-        ) {
-            Text(stringResource(R.string.action_save_zone))
-        }
-    }
+        },
+    )
 
     if (showDeleteConfirm && initialZone != null) {
         ZoneDeleteConfirmDialog(
@@ -275,6 +251,30 @@ private fun ZoneEditorSheetContent(
                 onDelete(initialZone.id)
             },
         )
+    }
+}
+
+@Composable
+private fun ZoneSaveButtonRow(
+    canDelete: Boolean,
+    onDeleteClick: () -> Unit,
+    onSaveClick: () -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (canDelete) {
+            OutlinedButton(
+                onClick = onDeleteClick,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_zone"),
+            ) {
+                Text(stringResource(R.string.action_delete_zone), color = MaterialTheme.colorScheme.error)
+            }
+        }
+        Button(
+            onClick = onSaveClick,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_save_zone"),
+        ) {
+            Text(stringResource(R.string.action_save_zone))
+        }
     }
 }
 

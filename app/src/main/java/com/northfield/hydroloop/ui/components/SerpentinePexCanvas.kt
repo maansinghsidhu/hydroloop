@@ -274,13 +274,15 @@ private fun SerpentineBlueprintCanvas(
                 val stepX = (right - left) / max(1, passesPerLoop - 1)
                 val manifoldPortX = w * 0.18f + (w * 0.64f) * ((idx + 0.5f) / loopCount)
                 val path = buildSerpentinePath(
-                    manifoldPortX = manifoldPortX,
-                    headerBandH = headerBandH,
-                    left = left,
-                    innerTop = innerTop,
-                    innerBottom = innerBottom,
-                    stepX = stepX,
-                    passesPerLoop = passesPerLoop,
+                    SerpentinePathSpec(
+                        manifoldPortX = manifoldPortX,
+                        headerBandH = headerBandH,
+                        left = left,
+                        innerTop = innerTop,
+                        innerBottom = innerBottom,
+                        stepX = stepX,
+                        passesPerLoop = passesPerLoop,
+                    ),
                 )
                 drawPath(
                     path = path,
@@ -325,35 +327,37 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawBlueprintGrid(
     }
 }
 
-private fun buildSerpentinePath(
-    manifoldPortX: Float,
-    headerBandH: Float,
-    left: Float,
-    innerTop: Float,
-    innerBottom: Float,
-    stepX: Float,
-    passesPerLoop: Int,
-): Path {
+private data class SerpentinePathSpec(
+    val manifoldPortX: Float,
+    val headerBandH: Float,
+    val left: Float,
+    val innerTop: Float,
+    val innerBottom: Float,
+    val stepX: Float,
+    val passesPerLoop: Int,
+)
+
+private fun buildSerpentinePath(spec: SerpentinePathSpec): Path {
     val path = Path()
-    path.moveTo(manifoldPortX, headerBandH - 2f)
-    path.lineTo(left, innerTop)
-    for (p in 0 until passesPerLoop) {
-        val px = left + p * stepX
+    path.moveTo(spec.manifoldPortX, spec.headerBandH - 2f)
+    path.lineTo(spec.left, spec.innerTop)
+    for (p in 0 until spec.passesPerLoop) {
+        val px = spec.left + p * spec.stepX
         if (p % 2 == 0) {
-            path.lineTo(px, innerBottom)
-            if (p + 1 < passesPerLoop) {
-                val nextX = left + (p + 1) * stepX
-                path.quadraticTo((px + nextX) / 2f, innerBottom + 10f, nextX, innerBottom)
+            path.lineTo(px, spec.innerBottom)
+            if (p + 1 < spec.passesPerLoop) {
+                val nextX = spec.left + (p + 1) * spec.stepX
+                path.quadraticTo((px + nextX) / 2f, spec.innerBottom + 10f, nextX, spec.innerBottom)
             }
         } else {
-            path.lineTo(px, innerTop)
-            if (p + 1 < passesPerLoop) {
-                val nextX = left + (p + 1) * stepX
-                path.quadraticTo((px + nextX) / 2f, innerTop - 10f, nextX, innerTop)
+            path.lineTo(px, spec.innerTop)
+            if (p + 1 < spec.passesPerLoop) {
+                val nextX = spec.left + (p + 1) * spec.stepX
+                path.quadraticTo((px + nextX) / 2f, spec.innerTop - 10f, nextX, spec.innerTop)
             }
         }
     }
-    path.lineTo(manifoldPortX + 8f, headerBandH - 2f)
+    path.lineTo(spec.manifoldPortX + 8f, spec.headerBandH - 2f)
     return path
 }
 
