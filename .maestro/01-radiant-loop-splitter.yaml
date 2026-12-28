@@ -1,0 +1,35 @@
+appId: com.northfield.hydroloop
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "canvas_serpentine_pex"
+    timeout: 15000
+- takeScreenshot: 01-loop-canvas-initial
+- tapOn:
+    id: "btn_spacing_6"
+- assertVisible:
+    id: "metric_total_pex"
+- tapOn:
+    id: "dock_add_zone"
+- extendedWaitUntil:
+    visible:
+      id: "input_zone_name"
+    timeout: 10000
+- tapOn:
+    id: "input_zone_name"
+- inputText: "Sunroom Slab"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_zone"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_save_zone"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_serpentine_pex"
+    timeout: 10000
+- takeScreenshot: 01-loop-canvas-updated

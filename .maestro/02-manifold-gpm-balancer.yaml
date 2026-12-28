@@ -1,0 +1,36 @@
+appId: com.northfield.hydroloop
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_mode_dials"
+    timeout: 15000
+- tapOn:
+    id: "btn_mode_dials"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_manifold_dials"
+    timeout: 10000
+- assertVisible:
+    id: "dial_port_1"
+- takeScreenshot: 02-manifold-dials
+- tapOn:
+    id: "btn_open_settings"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_pro_title"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "switch_pro_preview"
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "badge_tier_status"
+    timeout: 10000
+- takeScreenshot: 02-pro-preview-active

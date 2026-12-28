@@ -1,0 +1,59 @@
+appId: com.northfield.hydroloop
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "dock_cut_list"
+    timeout: 15000
+- tapOn:
+    id: "dock_cut_list"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_cutlist_title"
+    timeout: 10000
+- assertVisible:
+    id: "btn_share_text_cutlist"
+- takeScreenshot: 03-cutlist-sheet
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "dock_projects"
+    timeout: 10000
+- tapOn:
+    id: "btn_open_settings"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_pro_title"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "switch_pro_preview"
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "dock_ai"
+    timeout: 10000
+- tapOn:
+    id: "dock_ai"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_ai_title"
+    timeout: 10000
+- tapOn:
+    id: "btn_analyze_sample"
+- extendedWaitUntil:
+    visible:
+      id: "btn_apply_ai_zones"
+    timeout: 15000
+- takeScreenshot: 03-ai-advisor
+- tapOn:
+    id: "btn_apply_ai_zones"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_serpentine_pex"
+    timeout: 10000

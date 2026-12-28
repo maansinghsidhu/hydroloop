@@ -1,7 +1,7 @@
 # 개인정보 처리방침 — HydroLoop (`com.northfield.hydroloop`)
 
 **발효일:** 2026년 12월 28일  
-**개발자:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**개발자:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. 오프라인 우선 아키텍처
 HydroLoop은 기본적으로 100% 오프라인으로 작동합니다. 모든 바닥 난방 계산, PEX 루프 레이아웃, 매니폴드 구역 및 밸런싱 일정은 Android Room 및 Preferences DataStore를 사용하여 기기에 로컬로 저장됩니다. HydroLoop는 **민감한 런타임 권한을 전혀 요청하지 않습니다** (위치, 연락처, 마이크 또는 광범위한 저장소 접근 없음).
@@ -19,4 +19,4 @@ AI 구역 추출을 위해 Android 사진 선택기를 사용하여 매니폴드
 인앱 구독 및 평생 잠금 해제는 Google Play Billing을 통해 안전하게 처리됩니다. Northfield Software LTD는 신용카드나 은행 계좌 정보를 수집하거나 저장하지 않습니다.
 
 ## 5. 연락처
-질문 또는 데이터 삭제 요청: **maanindersinghsidhu@gmail.com**
+질문 또는 데이터 삭제 요청: **support@northfieldsoftware.co.uk**

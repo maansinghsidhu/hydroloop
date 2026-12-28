@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.hydroloop.R
 import com.northfield.hydroloop.data.ai.AiBalanceAnalysis
@@ -99,7 +100,10 @@ data class HydroLoopUiState(
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class HydroLoopViewModel(application: Application) : AndroidViewModel(application) {
+class HydroLoopViewModel @JvmOverloads constructor(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : AndroidViewModel(application) {
 
     private val dao = HydronicDatabase.getInstance(application).hydronicDao()
     private val prefs = AppPreferences(application)
@@ -109,9 +113,13 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
         prefs.setProUnlockedByBilling(hasPro)
     }
 
-    private val selectedZoneIdFlow = MutableStateFlow<String?>(null)
-    private val canvasModeFlow = MutableStateFlow(CanvasStageMode.SERPENTINE_GRID)
-    private val activeSheetFlow = MutableStateFlow<InspectorSheet>(InspectorSheet.None)
+    private val selectedZoneIdFlow = savedStateHandle.getStateFlow<String?>("selected_zone_id", null)
+    private val canvasModeFlow = MutableStateFlow(
+        runCatching {
+            CanvasStageMode.valueOf(savedStateHandle["canvas_mode"] ?: CanvasStageMode.SERPENTINE_GRID.name)
+        }.getOrDefault(CanvasStageMode.SERPENTINE_GRID),
+    )
+    private val activeSheetFlow = MutableStateFlow(restoreSheet(savedStateHandle["active_sheet_kind"]))
     private val aiLoadingFlow = MutableStateFlow(false)
     private val aiAnalysisFlow = MutableStateFlow<AiBalanceAnalysis?>(null)
 
@@ -264,18 +272,21 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun setCanvasMode(mode: CanvasStageMode) {
+        savedStateHandle["canvas_mode"] = mode.name
         canvasModeFlow.value = mode
     }
 
     fun selectZone(zoneId: String) {
-        selectedZoneIdFlow.value = zoneId
+        savedStateHandle["selected_zone_id"] = zoneId
     }
 
     fun openSheet(sheet: InspectorSheet) {
+        savedStateHandle["active_sheet_kind"] = sheetToKind(sheet)
         activeSheetFlow.value = sheet
     }
 
     fun closeSheet() {
+        savedStateHandle["active_sheet_kind"] = "NONE"
         activeSheetFlow.value = InspectorSheet.None
     }
 
@@ -308,7 +319,8 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
         }
         viewModelScope.launch(Dispatchers.IO) {
             dao.upsertZone(ZoneEntity.fromDomain(activeProj.id, zone, sortIdx))
-            selectedZoneIdFlow.value = zone.id
+            savedStateHandle["selected_zone_id"] = zone.id
+            savedStateHandle["active_sheet_kind"] = "NONE"
             activeSheetFlow.value = InspectorSheet.None
             ManifoldGlanceWidget.refreshAll(getApplication())
         }
@@ -318,8 +330,9 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch(Dispatchers.IO) {
             dao.deleteZone(zoneId)
             if (selectedZoneIdFlow.value == zoneId) {
-                selectedZoneIdFlow.value = null
+                savedStateHandle["selected_zone_id"] = null
             }
+            savedStateHandle["active_sheet_kind"] = "NONE"
             activeSheetFlow.value = InspectorSheet.None
             ManifoldGlanceWidget.refreshAll(getApplication())
         }
@@ -328,7 +341,7 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
     fun selectProject(projectId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             prefs.setActiveProjectId(projectId)
-            selectedZoneIdFlow.value = null
+            savedStateHandle["selected_zone_id"] = null
             ManifoldGlanceWidget.refreshAll(getApplication())
         }
     }
@@ -364,7 +377,7 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
                 ),
             )
             prefs.setActiveProjectId(newId)
-            selectedZoneIdFlow.value = null
+            savedStateHandle["selected_zone_id"] = null
             ManifoldGlanceWidget.refreshAll(getApplication())
         }
     }
@@ -562,7 +575,8 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
                     ZoneEntity.fromDomain(activeProj.id, z, baseOrder + idx)
                 },
             )
-            selectedZoneIdFlow.value = newZones.first().id
+            savedStateHandle["selected_zone_id"] = newZones.first().id
+            savedStateHandle["active_sheet_kind"] = "NONE"
             activeSheetFlow.value = InspectorSheet.None
             ManifoldGlanceWidget.refreshAll(app)
             _events.emit(DeckEvent.ToastMessage(app.getString(R.string.ai_applied_toast)))
@@ -647,5 +661,21 @@ class HydroLoopViewModel(application: Application) : AndroidViewModel(applicatio
     override fun onCleared() {
         billingManager.endConnection()
         super.onCleared()
+    }
+
+    private fun sheetToKind(sheet: InspectorSheet): String = when (sheet) {
+        InspectorSheet.CutList -> "CUT_LIST"
+        InspectorSheet.ProjectsAndGlycol -> "PROJECTS"
+        InspectorSheet.AiAdvisor -> "AI_ADVISOR"
+        InspectorSheet.ProAndSync -> "PRO_SYNC"
+        else -> "NONE"
+    }
+
+    private fun restoreSheet(kind: String?): InspectorSheet = when (kind) {
+        "CUT_LIST" -> InspectorSheet.CutList
+        "PROJECTS" -> InspectorSheet.ProjectsAndGlycol
+        "AI_ADVISOR" -> InspectorSheet.AiAdvisor
+        "PRO_SYNC" -> InspectorSheet.ProAndSync
+        else -> InspectorSheet.None
     }
 }

@@ -68,7 +68,7 @@ fun SerpentinePexCanvasCard(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
-    var selectedLoopIndex by rememberSaveable(zoneResult?.zoneId) { mutableIntStateOf(0) }
+    var selectedLoopIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
         modifier = modifier
@@ -392,7 +392,7 @@ private fun LoopLegendChip(
     val loopColor = Color(loop.colorArgb)
     Row(
         modifier = Modifier
-            .heightIn(min = 36.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(
                 if (selected) loopColor.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surface,

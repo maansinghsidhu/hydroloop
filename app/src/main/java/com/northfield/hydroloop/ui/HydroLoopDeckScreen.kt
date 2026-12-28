@@ -52,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -194,13 +195,25 @@ private fun CanvasModeToggleRow(
         FilterChip(
             selected = activeMode == CanvasStageMode.SERPENTINE_GRID,
             onClick = { onSelectMode(CanvasStageMode.SERPENTINE_GRID) },
-            label = { Text(stringResource(R.string.mode_serpentine_grid), maxLines = 1) },
+            label = {
+                Text(
+                    text = stringResource(R.string.mode_serpentine_grid),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_mode_grid"),
         )
         FilterChip(
             selected = activeMode == CanvasStageMode.MANIFOLD_DIALS,
             onClick = { onSelectMode(CanvasStageMode.MANIFOLD_DIALS) },
-            label = { Text(stringResource(R.string.mode_manifold_dials), maxLines = 1) },
+            label = {
+                Text(
+                    text = stringResource(R.string.mode_manifold_dials),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_mode_dials"),
         )
     }
@@ -220,6 +233,7 @@ private fun ZonesDeckHeader(
             text = stringResource(R.string.deck_zones_heading, zoneCount),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         FilledTonalButton(
             onClick = onAddZone,
@@ -255,8 +269,11 @@ private fun NordicDeckHeader(
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .heightIn(min = 48.dp)
                     .clickable(onClick = onOpenProjects)
+                    .padding(vertical = 4.dp)
                     .testTag("btn_header_project"),
+                verticalArrangement = Arrangement.Center,
             ) {
                 Text(
                     text = stringResource(R.string.app_name),
@@ -280,7 +297,7 @@ private fun NordicDeckHeader(
                 }
                 Box(
                     modifier = Modifier
-                        .heightIn(min = 36.dp)
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(
                             if (tier == AppTier.PRO) {
@@ -537,7 +554,8 @@ private fun DockPillButton(
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-            maxLines = 1,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }

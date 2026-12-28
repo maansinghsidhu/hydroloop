@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -98,7 +98,7 @@ private fun FlowMeterDialTile(loop: LoopSegment) {
 
     Column(
         modifier = Modifier
-            .width(118.dp)
+            .widthIn(min = 124.dp, max = 164.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surface)
             .border(1.dp, trackColor, RoundedCornerShape(14.dp))
@@ -110,7 +110,7 @@ private fun FlowMeterDialTile(loop: LoopSegment) {
             text = "#${loop.portNumber} ${loop.zoneName}",
             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         Spacer(modifier = Modifier.height(6.dp))

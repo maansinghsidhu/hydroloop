@@ -1,7 +1,7 @@
 # Datenschutzrichtlinie — HydroLoop (`com.northfield.hydroloop`)
 
 **Gültig ab:** 28. Dezember 2026  
-**Entwickler:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Entwickler:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Offline-First-Architektur
 HydroLoop arbeitet standardmäßig zu 100% offline. Alle Flächenheizungsberechnungen, PEX-Schleifenlayouts, Verteilerzonen und Abgleichpläne werden lokal auf Ihrem Gerät mithilfe von Android Room und Preferences DataStore gespeichert. HydroLoop fordert **keine sensiblen Laufzeitberechtigungen** an (kein Standort, keine Kontakte, kein Mikrofon oder erweiterter Speicherzugriff).
@@ -19,4 +19,4 @@ Wenn Sie explizit ein Verteiler- oder Grundrissfoto über den Android Photo Pick
 In-App-Abonnements und lebenslange Freischaltungen werden sicher über Google Play Billing abgewickelt. Northfield Software LTD sammelt oder speichert keine Kreditkarten- oder Bankkontodaten.
 
 ## 5. Kontakt
-Fragen oder Anfragen zur Löschung von Daten: **maanindersinghsidhu@gmail.com**
+Fragen oder Anfragen zur Löschung von Daten: **support@northfieldsoftware.co.uk**
