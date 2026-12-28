@@ -10,6 +10,8 @@ style:
     ignoreAnnotated: ["Preview"]
   ReturnCount:
     active: false
+
+exceptions:
   TooGenericExceptionCaught:
     active: false
 

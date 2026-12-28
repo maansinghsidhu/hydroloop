@@ -120,7 +120,7 @@
     <string name="ai_preview_badge">Modalità antepr. offline</string>
     <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
     <string name="action_apply_ai_zones">Applica zone suggerite</string>
-    <string name="ai_applied_toast">Parametri di zona consigliati dall'IA applicati</string>
+    <string name="ai_applied_toast">Parametri di zona consigliati dall\'IA applicati</string>
 
     <string name="sheet_pro_title">HydroLoop Pro &amp; Cloud Sync</string>
     <string name="pro_benefits_summary">Sblocca edifici illimitati, preset glicole, matrice costi passo, tabelle PDF brandizzate, analizzatore foto IA e backup cloud crittografato.</string>

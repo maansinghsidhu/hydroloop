@@ -40,7 +40,7 @@
 
     <string name="canvas_loop_legend">Boucle %1$d · %2$.0f ft</string>
     <string name="canvas_max_cap_warning">Dépasse la limite de %1$d ft — ajoutez une division ou réduisez le tronçon principal</string>
-    <string name="canvas_no_zone_title">Aucune zone radiante pour l&apos;instant</string>
+    <string name="canvas_no_zone_title">Aucune zone radiante pour l\'instant</string>
     <string name="canvas_no_zone_subtitle">Ajoutez votre première dalle ou zone de solivage pour générer des circuits PEX en serpentin et les tours de collecteur.</string>
 
     <string name="deck_zones_heading">Zones de collecteur (%1$d)</string>
@@ -51,7 +51,7 @@
     <string name="action_pro_settings">Pro et Synchronisation</string>
 
     <string name="zone_card_summary">%1$.0f×%2$.0f ft · %3$d boucles · %4$.2f GPM</string>
-    <string name="zone_max_flux_warning">L&apos;objectif %1$.0f dépasse la limite sécurisée de %2$.0f BTU/hr·ft² pour %3$s</string>
+    <string name="zone_max_flux_warning">L\'objectif %1$.0f dépasse la limite sécurisée de %2$.0f BTU/hr·ft² pour %3$s</string>
 
     <string name="sheet_zone_title">Géométrie de zone et inspecteur de dalle</string>
     <string name="sheet_zone_new_title">Nouvelle zone radiante</string>
@@ -83,53 +83,53 @@
     <string name="covering_hardwood">Parquet massif (R-1.1)</string>
     <string name="covering_carpet">Moquette et sous-couche (R-2.0)</string>
 
-    <string name="pex_half_inch">PEX-A 1/2&quot; (ID 0.475&quot;)</string>
-    <string name="pex_five_eighths">PEX-A 5/8&quot; (ID 0.574&quot;)</string>
+    <string name="pex_half_inch">PEX-A 1/2\" (ID 0.475\")</string>
+    <string name="pex_five_eighths">PEX-A 5/8\" (ID 0.574\")</string>
 
     <string name="glycol_water" formatted="false">100% Eau (0% Glycol)</string>
     <string name="glycol_pg30" formatted="false">Propylène glycol à 30%</string>
     <string name="glycol_pg40" formatted="false">Propylène glycol à 40%</string>
     <string name="glycol_eg30" formatted="false">Éthylène glycol à 30%</string>
 
-    <string name="sheet_cutlist_title">Liste de coupe et tableau d&apos;équilibrage</string>
+    <string name="sheet_cutlist_title">Liste de coupe et tableau d\'équilibrage</string>
     <string name="cutlist_coil_summary">Commande PEX : %1$d couronnes de 300 ft (ou %2$d bobines de 1000 ft)</string>
     <string name="action_share_text">Partager la liste de coupe</string>
     <string name="action_export_csv">Exporter en CSV</string>
     <string name="action_export_pdf">Exporter en PDF personnalisé (Pro)</string>
     <string name="export_success_csv">Liste de coupe CSV prête à être partagée</string>
-    <string name="export_success_pdf">Spécification d&apos;équilibrage PDF prête</string>
-    <string name="export_error_generic">Impossible de générer le fichier d&apos;exportation. Réessayez.</string>
+    <string name="export_success_pdf">Spécification d\'équilibrage PDF prête</string>
+    <string name="export_error_generic">Impossible de générer le fichier d\'exportation. Réessayez.</string>
 
     <string name="sheet_projects_title">Chantiers et matrice de glycol</string>
     <string name="label_active_glycol">Fluide et mélange de glycol</string>
-    <string name="label_spacing_matrix">Matrice de coûts d&apos;espacement 6&quot; / 9&quot; / 12&quot;</string>
+    <string name="label_spacing_matrix">Matrice de coûts d\'espacement 6\" / 9\" / 12\"</string>
     <string name="action_new_project">Nouveau projet de bâtiment</string>
     <string name="field_project_name">Nom du bâtiment / projet</string>
     <string name="action_create_project">Créer le projet</string>
     <string name="action_import_json">Importer la sauvegarde JSON</string>
     <string name="action_export_json">Exporter la sauvegarde JSON</string>
-    <string name="pro_lock_multi_project">La version gratuite comprend 1 projet actif. Passez à Pro pour des chantiers illimités, des préréglages de glycol et la matrice d&apos;espacement.</string>
+    <string name="pro_lock_multi_project">La version gratuite comprend 1 projet actif. Passez à Pro pour des chantiers illimités, des préréglages de glycol et la matrice d\'espacement.</string>
     <string name="import_success">Sauvegarde du projet importée</string>
     <string name="import_error">Fichier de sauvegarde invalide ou trop volumineux</string>
 
     <string name="sheet_ai_title">Conseiller IA photo vers équilibrage</string>
-    <string name="sheet_ai_subtitle">Sélectionnez une photo d&apos;un collecteur ou d&apos;un plan pour estimer les zones, les valeurs R du sol et les cibles de ΔT.</string>
+    <string name="sheet_ai_subtitle">Sélectionnez une photo d\'un collecteur ou d\'un plan pour estimer les zones, les valeurs R du sol et les cibles de ΔT.</string>
     <string name="action_pick_photo">Sélectionner la photo du collecteur / plan</string>
-    <string name="action_analyze_sample">Exécuter l&apos;audit hydraulique d&apos;exemple</string>
+    <string name="action_analyze_sample">Exécuter l\'audit hydraulique d\'exemple</string>
     <string name="ai_analyzing">Analyse du collecteur et du plan avec Gemini…</string>
     <string name="ai_preview_badge">Mode aperçu hors ligne</string>
     <string name="ai_live_badge">Gemini 2.5 Flash en direct</string>
     <string name="action_apply_ai_zones">Appliquer les zones suggérées</string>
-    <string name="ai_applied_toast">Paramètres de zone recommandés par l&apos;IA appliqués</string>
+    <string name="ai_applied_toast">Paramètres de zone recommandés par l\'IA appliqués</string>
 
     <string name="sheet_pro_title">HydroLoop Pro et synchronisation cloud</string>
-    <string name="pro_benefits_summary">Débloquez des chantiers illimités, des préréglages de glycol, la matrice de coûts d&apos;espacement, des rapports PDF personnalisés, l&apos;analyseur photo par IA et la sauvegarde cloud chiffrée.</string>
+    <string name="pro_benefits_summary">Débloquez des chantiers illimités, des préréglages de glycol, la matrice de coûts d\'espacement, des rapports PDF personnalisés, l\'analyseur photo par IA et la sauvegarde cloud chiffrée.</string>
     <string name="plan_monthly_title">Pro mensuel</string>
     <string name="plan_yearly_title">Pro annuel · Meilleure valeur</string>
     <string name="plan_lifetime_title">Pro à vie</string>
     <string name="action_subscribe">Continuer</string>
     <string name="action_restore_purchases">Restaurer les achats</string>
-    <string name="pro_active_banner">HydroLoop Pro actif — Tous les outils d&apos;ingénierie sont débloqués.</string>
+    <string name="pro_active_banner">HydroLoop Pro actif — Tous les outils d\'ingénierie sont débloqués.</string>
 
     <string name="section_cloud_sync">Synchronisation cloud optionnelle entre appareils</string>
     <string name="sync_signed_out_note" formatted="false">Fonctionne 100% hors ligne sans connexion. Connectez-vous en option pour sauvegarder vos projets dans votre coffre-fort privé.</string>
@@ -138,7 +138,7 @@
     <string name="action_sign_out">Se déconnecter</string>
     <string name="sync_status_signed_in">Connecté en tant que %1$s</string>
 
-    <string name="section_preferences">Paramètres d&apos;ingénierie et d&apos;affichage</string>
+    <string name="section_preferences">Paramètres d\'ingénierie et d\'affichage</string>
     <string name="pref_dynamic_color">Couleur dynamique Material You</string>
     <string name="pref_pro_preview">Déboguer / Tester le mode aperçu Pro</string>
     <string name="action_privacy_policy">Politique de confidentialité</string>

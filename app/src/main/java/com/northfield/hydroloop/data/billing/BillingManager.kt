@@ -130,9 +130,8 @@ class BillingManager(
     fun launchPurchaseFlow(activity: Activity, productId: String) {
         val details = productDetailsCache[productId]
         if (!billingClient.isReady || details == null) {
-            _state.value = _state.value.copy(
-                statusMessage = "Google Play Billing unavailable in this environment. Use Pro Preview to test Pro tools.",
-            )
+            val msg = "Google Play Billing unavailable in this environment. Use Pro Preview."
+            _state.value = _state.value.copy(statusMessage = msg)
             return
         }
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -160,8 +159,9 @@ class BillingManager(
                 _state.value = _state.value.copy(statusMessage = "Purchase canceled.")
             }
             else -> {
+                val fallbackMsg = "Billing error ${billingResult.responseCode}"
                 _state.value = _state.value.copy(
-                    statusMessage = billingResult.debugMessage.ifBlank { "Billing error ${billingResult.responseCode}" },
+                    statusMessage = billingResult.debugMessage.ifBlank { fallbackMsg },
                 )
             }
         }

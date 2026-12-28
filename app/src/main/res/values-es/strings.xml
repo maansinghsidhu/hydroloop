@@ -83,8 +83,8 @@
     <string name="covering_hardwood">Madera maciza (R-1,1)</string>
     <string name="covering_carpet">Alfombra y base (R-2,0)</string>
 
-    <string name="pex_half_inch">PEX-A de 1/2&quot; (ID 0,475&quot;)</string>
-    <string name="pex_five_eighths">PEX-A de 5/8&quot; (ID 0,574&quot;)</string>
+    <string name="pex_half_inch">PEX-A de 1/2\" (ID 0,475\")</string>
+    <string name="pex_five_eighths">PEX-A de 5/8\" (ID 0,574\")</string>
 
     <string name="glycol_water" formatted="false">100% Agua (0% Glicol)</string>
     <string name="glycol_pg30" formatted="false">Propilenglicol al 30%</string>
@@ -102,7 +102,7 @@
 
     <string name="sheet_projects_title">Obras y matriz de glicol</string>
     <string name="label_active_glycol">Fluido y mezcla de glicol</string>
-    <string name="label_spacing_matrix">Matriz de costes de separación 6&quot; / 9&quot; / 12&quot;</string>
+    <string name="label_spacing_matrix">Matriz de costes de separación 6\" / 9\" / 12\"</string>
     <string name="action_new_project">Nuevo proyecto de construcción</string>
     <string name="field_project_name">Nombre del edificio / proyecto</string>
     <string name="action_create_project">Crear proyecto</string>

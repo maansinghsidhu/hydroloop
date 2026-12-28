@@ -696,7 +696,9 @@ private fun AiAdvisorSheetContent(
         ) {
             Column {
                 Text(
-                    text = stringResource(if (analysis.isLiveGemini) R.string.ai_live_badge else R.string.ai_preview_badge),
+                    text = stringResource(
+                        if (analysis.isLiveGemini) R.string.ai_live_badge else R.string.ai_preview_badge,
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
                 )
